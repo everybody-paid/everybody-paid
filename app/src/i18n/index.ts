@@ -4,13 +4,12 @@ import { en, type Key } from './en';
 
 export type { Key };
 export type Dictionary = Record<Key, string>;
-export const LANGUAGES = { en: 'English', de: 'Deutsch', es: 'Español', tr: 'Türkçe' } as const;
+export const LANGUAGES = { en: 'English', de: 'Deutsch', es: 'Español' } as const;
 export type Language = keyof typeof LANGUAGES;
 
 const loaders: Record<Exclude<Language, 'en'>, () => Promise<{ default: Dictionary }>> = {
   de: () => import('./de'),
   es: () => import('./es'),
-  tr: () => import('./tr'),
 };
 
 let language: Language = 'en';
@@ -20,11 +19,10 @@ const listeners = new Set<() => void>();
 
 const isLanguage = (value: string): value is Language => value in LANGUAGES;
 
+/** English for everybody; another language only for those who chose it in the settings. */
 export function preferredLanguage(): Language {
   const stored = localStorage.getItem('holdback.language') ?? '';
-  if (isLanguage(stored)) return stored;
-  const found = navigator.languages.map((l) => l.slice(0, 2)).find(isLanguage);
-  return found ?? 'en';
+  return isLanguage(stored) ? stored : 'en';
 }
 
 export async function setLanguage(next: Language): Promise<void> {
@@ -40,8 +38,9 @@ export const currentLanguage = () => language;
 export const useLanguage = () =>
   useSyncExternalStore((run) => (listeners.add(run), () => void listeners.delete(run)), () => version);
 
-/** The reader's region with the language of the sentences, for numbers and dates. */
+/** English reads "$100.00" and "Dec 24" everywhere; the other languages take the reader's region for numbers and dates. */
 export function locale(): string {
+  if (language === 'en') return 'en-US';
   const region = new Intl.Locale(navigator.language).maximize().region;
   return region ? `${language}-${region}` : language;
 }

@@ -90,7 +90,7 @@ async function codeFor(email) {
 }
 async function companies() {
   const people = [];
-  for (const [name, email] of [['Riverside Estates', 'client@soak.invalid'], ['Arda Yapı İnşaat', 'builder@soak.invalid'], ['مؤسسة النور للكهرباء', 'electric@soak.invalid']]) {
+  for (const [name, email] of [['Riverside Estates', 'client@soak.invalid'], ['Arden Builders', 'builder@soak.invalid'], ['مؤسسة النور للكهرباء', 'electric@soak.invalid']]) {
     await call('', 'POST', '/v1/auth/code', { email });
     const { cookie } = await call('', 'POST', '/v1/auth/verify', { email, code: await codeFor(email) });
     const company = (await call(cookie, 'POST', '/v1/companies', { name, street: '1 Test Street', postcode: '00000', city: 'Testville', country: 'GB', registrationNumber: 'TEST-1' })).json.id;

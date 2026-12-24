@@ -29,7 +29,7 @@ Not built: phone notifications while the app is closed (Web Push).
 | `src/api` | one typed function for each route of `docs/INTERFACES.md`, the last answer kept for poor reception |
 | `src/chain` | reading the contracts, the passkey signature, the company account, the record check |
 | `src/pages`, `src/ui` | the pages; `ui/SignSheet.tsx` is the one way anything is signed, `ui/Chain.tsx` the chain of companies |
-| `src/i18n` | English, German, Spanish, Turkish, one file each; dates, sums and plurals by locale |
+| `src/i18n` | English first; German and Spanish to choose, one file each; dates, sums and plurals by locale |
 | `public` | web app manifest, icons, service worker (keeps the app itself, never an answer of the service) |
 
 Offline: pages show what was last read and say from when. An action begun offline is saved on the device with its

@@ -21,11 +21,7 @@ else's money.
 
 ![The first screen: a real payment running down the chain](docs/screens/front-1440.png)
 
-![The client has pressed once: three companies are paid](docs/screens/walk/07d-paid-1440.png)
-
-| The painter's phone, as the money arrives | Later, on his money page |
-|---|---|
-| <img src="docs/screens/walk/07f-painter-paid-390.png" width="300" alt="You are paid, 38.00 dollars, test network"> | <img src="docs/screens/walk/07g-painter-money-390.png" width="300" alt="Money page with the amount paid and the next release date"> |
+![The client has pressed once: three companies are paid](docs/screens/front-paid-1440.png)
 
 **Live: https://everybodypaid.ereboslab.com** (press the button on the first screen; nothing to install). On your own
 machine it runs with one command, see [How to run](#how-to-run). Stellar **testnet** only: no real money.
@@ -79,8 +75,7 @@ checked against the chain, 0 differ ([`docs/evidence/soak-2026-12-24.txt`](docs/
 
 Walked in a browser against testnet, from an empty service: the client, the builder, an engineer and an adjudicator sign
 up with passkeys, the builder brings in an electrician and a painter he has never met, the three apply, the client pays
-all three with one press, then completion, certificate, claim, answer, decision, record, offline (`app/e2e/walk.mjs`;
-pictures in [`docs/screens/walk`](docs/screens/walk)).
+all three with one press, then completion, certificate, claim, answer, decision, record, offline (`app/e2e/walk.mjs`;).
 
 | Command | What it shows |
 |---|---|

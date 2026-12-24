@@ -68,7 +68,7 @@ async function join_(person, key, link) {
   await page.fill('Company name', person.company);
   await page.fill('Street', 'Harbour Road 4');
   await page.fill('Postcode', '34710');
-  await page.fill('City', 'Istanbul');
+  await page.fill('City', 'Bristol');
   await page.fill('Country', 'TR');
   await page.fill('Registration number', `HRB ${run}`);
   if (key === 'client') await shot(page, 'company-new');
@@ -100,7 +100,7 @@ try {
   await sleep(2500);
   await shot(browser, '02-sample');
 
-  const client = await join_({ name: 'Ayşe Yılmaz', company: 'Boğaziçi Gayrimenkul A.Ş.' }, 'client');
+  const client = await join_({ name: 'Anna Reed', company: 'Riverside Homes' }, 'client');
   const c = client.page;
   await c.goto(`${base}/company`);
   await c.click('Get 1,000 test money', 120);
@@ -108,15 +108,15 @@ try {
   await shot(c, '03-company');
 
   await c.goto(`${base}/projects/new`);
-  await c.fill('Name of the project', 'Riverside School · مدرسة النهر');
-  await c.fill('Site address', 'Harbour Road 4, Istanbul');
+  await c.fill('Name of the project', 'Riverside School');
+  await c.fill('Site address', 'Harbour Road 4, Bristol');
   await c.click('Continue');
   await c.until('Who decides disputes');
   const project = await c.run('location.pathname');
   await c.fill('Their email', `judge-${run}@mail.tm`);
   await c.click('Invite an adjudicator');
   const judgeLink = await linkOnScreen(c);
-  const judge = await join_({ name: 'Priya Raman', company: 'Raman Arbitration प्रिया' }, 'judge', judgeLink);
+  const judge = await join_({ name: 'Priya Raman', company: 'Raman Arbitration' }, 'judge', judgeLink);
 
   await c.goto(base + project);
   await c.until('Periods');
@@ -140,15 +140,15 @@ try {
   await shot(c, '05-offer');
   const links = await c.run(`[...document.querySelectorAll('.copylink code')].map((x) => x.textContent)`);
   const offer = await c.run(`location.pathname`);
-  const main = await join_({ name: 'Jürgen Groß', company: 'Groß & Söhne Bauunternehmung Gesellschaft mit beschränkter Haftung' }, 'main', links[0]);
-  const engineer = await join_({ name: 'דנה לוי', company: 'לוי הנדסה' }, 'engineer', links[1]);
+  const main = await join_({ name: 'George Grant', company: 'Grant & Sons Builders' }, 'main', links[0]);
+  const engineer = await join_({ name: 'Dana Levy', company: 'Levy Engineering' }, 'engineer', links[1]);
 
   await c.goto(base + project);
   await c.until('Offer not signed yet', 60);
   await c.run(`[...document.querySelectorAll('a.row')].find((a) => a.href.includes('/offer/'))?.click()`);
   await c.until('Save and check');
-  await c.fill('Contractor', 'Groß');
-  await c.fill('Certifier', 'לוי');
+  await c.fill('Contractor', 'Grant');
+  await c.fill('Certifier', 'Levy');
   await c.click('Save and check');
   await c.click('Sign the offer', 60);
   await c.run(`[...document.querySelectorAll('dialog button[type=submit]')].at(-1).click()`);
@@ -220,8 +220,8 @@ try {
     log(`${key} is on the site as contract ${number}`);
     return page;
   };
-  const electrician = await subcontract('electrician', { name: 'Ion Popa', company: 'Popa Electric SRL' }, 'Electrical', 2);
-  const painter = await subcontract('painter', { name: 'Mehmet Usta', company: 'Usta Boya' }, 'Painting', 3);
+  const electrician = await subcontract('electrician', { name: 'John Pope', company: 'Bright Electric' }, 'Electrical', 2);
+  const painter = await subcontract('painter', { name: 'Tom Walker', company: 'Walker Painting' }, 'Painting', 3);
 
   // The whole chain: each signs what it asks for, the client pays once.
   const apply = async (page, number, trade, done, below = []) => {

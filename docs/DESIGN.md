@@ -85,7 +85,6 @@ do not give one.
 | Ontario | Yearly release of the holdback is compulsory since 1 January 2026. | Release by date is becoming law [I] |
 | Great Britain | **The government wants to forbid retentions.** The Commercial Payments Bill is before Parliament: two years of transition, one more year to release everything. | **Not a market for us** [J] |
 | Ireland | The standard contract asks for a trust. According to a law firm the parties usually strike it out. | Voluntary rules are not used [K] |
-| Türkiye, public works | Deductions of 3 to 5 percent from progress payments; the sources differ in detail. For private contracts we found nothing reliable. | Unknown [L] |
 
 ### The sceptic's three objections
 
