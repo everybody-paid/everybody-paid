@@ -1,0 +1,13 @@
+.git
+target
+service/target
+service/out
+app/node_modules
+app/dist
+app/e2e/shots
+data
+out
+look
+*.sqlite*
+**/.env*
+deploy/*.env

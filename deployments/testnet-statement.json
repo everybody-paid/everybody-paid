@@ -1,0 +1,716 @@
+{
+  "about": "Read from Stellar testnet on 2026-12-24 by contracts/scripts/chain_play.py.",
+  "network": "Test SDF Network ; September 2015",
+  "site": "CCGZKDHXLDUK4CMW35V3A6RFY3NUPI4OUPZ23XOEOGATD3YS27PMBBOX",
+  "terms": {
+    "title": "Riverside School",
+    "client": "GDFBT65ODERGY7JFOYTIG7AKVX6QAIL35RN5H5AGNAJQFAHY7WU4LVFZ",
+    "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "deed": "dc72ff4dab062ff232a5f6e93d5cb7de4cbc5ce0b76068a21ab2b8fca6cc7d48",
+    "adjudicators": [
+      "GAFIGLSBPAOLANS6BXANAPELK6XDHC6D5UBCNSYBOVB7MFPGDBKO7SYW",
+      "GDDL67CQK4ZO7SSRFRJA6HXO54MT2MWGJPYOPTXX25F64WJ2LI27QLD5"
+    ],
+    "periods": {
+      "certify": 1209600,
+      "answer": 1209600,
+      "decide": 2419200,
+      "object": 2419200
+    },
+    "min_own_bps": 2000,
+    "vault": null
+  },
+  "entries": [
+    {
+      "seq": 1,
+      "at": 1798096439,
+      "kind": "opened",
+      "lot": 0,
+      "by": "GDFBT65ODERGY7JFOYTIG7AKVX6QAIL35RN5H5AGNAJQFAHY7WU4LVFZ",
+      "amounts": [],
+      "doc": "dc72ff4dab062ff232a5f6e93d5cb7de4cbc5ce0b76068a21ab2b8fca6cc7d48"
+    },
+    {
+      "seq": 2,
+      "at": 1798096449,
+      "kind": "lot_offered",
+      "lot": 1,
+      "by": "GDFBT65ODERGY7JFOYTIG7AKVX6QAIL35RN5H5AGNAJQFAHY7WU4LVFZ",
+      "amounts": [
+        500,
+        5000,
+        31536000,
+        1844752440
+      ],
+      "doc": "922c8f14d7a57c65b102795f4e7ad28c83e206841fa9bc065b96454475f7ab14"
+    },
+    {
+      "seq": 3,
+      "at": 1798096459,
+      "kind": "lot_accepted",
+      "lot": 1,
+      "by": "GCJZW5WRSLMS3X5Z55AKMSRRRC3ZCDCU4GLAWRSDANMDP3COWPK77RBJ",
+      "amounts": [],
+      "doc": "922c8f14d7a57c65b102795f4e7ad28c83e206841fa9bc065b96454475f7ab14"
+    },
+    {
+      "seq": 4,
+      "at": 1798096464,
+      "kind": "lot_offered",
+      "lot": 2,
+      "by": "GCJZW5WRSLMS3X5Z55AKMSRRRC3ZCDCU4GLAWRSDANMDP3COWPK77RBJ",
+      "amounts": [
+        500,
+        5000,
+        31536000,
+        1844752459
+      ],
+      "doc": "ea020c2c2b23d10ab052eb09ed4b907329f7bbd689fdf48fc353e3a84432118a"
+    },
+    {
+      "seq": 5,
+      "at": 1798096474,
+      "kind": "lot_accepted",
+      "lot": 2,
+      "by": "GBTH6B5LKIC553W4GO4YFQ6GQ7VAINNF2OWV43CXCYED5L7EJNOT2UAH",
+      "amounts": [],
+      "doc": "ea020c2c2b23d10ab052eb09ed4b907329f7bbd689fdf48fc353e3a84432118a"
+    },
+    {
+      "seq": 6,
+      "at": 1798096484,
+      "kind": "lot_approved",
+      "lot": 2,
+      "by": "GDFBT65ODERGY7JFOYTIG7AKVX6QAIL35RN5H5AGNAJQFAHY7WU4LVFZ",
+      "amounts": [
+        400000000
+      ],
+      "doc": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seq": 7,
+      "at": 1798096494,
+      "kind": "lot_offered",
+      "lot": 3,
+      "by": "GCJZW5WRSLMS3X5Z55AKMSRRRC3ZCDCU4GLAWRSDANMDP3COWPK77RBJ",
+      "amounts": [
+        500,
+        5000,
+        31536000,
+        1844752484
+      ],
+      "doc": "194635540b8786dd4f3ff325d8a4a68777b3751f345635d4360f20fecc751107"
+    },
+    {
+      "seq": 8,
+      "at": 1798096499,
+      "kind": "lot_accepted",
+      "lot": 3,
+      "by": "GBLI4X7KCD3MP6BOHIGRHXPKI7WCVQ5N5IJV4YREUEFUMFT6PPNMKHIW",
+      "amounts": [],
+      "doc": "194635540b8786dd4f3ff325d8a4a68777b3751f345635d4360f20fecc751107"
+    },
+    {
+      "seq": 9,
+      "at": 1798096504,
+      "kind": "lot_approved",
+      "lot": 3,
+      "by": "GDFBT65ODERGY7JFOYTIG7AKVX6QAIL35RN5H5AGNAJQFAHY7WU4LVFZ",
+      "amounts": [
+        400000000
+      ],
+      "doc": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seq": 10,
+      "at": 1798096509,
+      "kind": "lot_offered",
+      "lot": 4,
+      "by": "GCJZW5WRSLMS3X5Z55AKMSRRRC3ZCDCU4GLAWRSDANMDP3COWPK77RBJ",
+      "amounts": [
+        500,
+        5000,
+        31536000,
+        1844752504
+      ],
+      "doc": "a8c0e04449c8125b7b39373b2d7487156b907929ca9adc2c35a1c035341c3d10"
+    },
+    {
+      "seq": 11,
+      "at": 1798096519,
+      "kind": "lot_accepted",
+      "lot": 4,
+      "by": "GBQRPYDCWNW5DN6MWWG7DIJKWFP3I32HFS5SA7SGRM3EFWENCV37CXUY",
+      "amounts": [],
+      "doc": "a8c0e04449c8125b7b39373b2d7487156b907929ca9adc2c35a1c035341c3d10"
+    },
+    {
+      "seq": 12,
+      "at": 1798096529,
+      "kind": "lot_approved",
+      "lot": 4,
+      "by": "GDFBT65ODERGY7JFOYTIG7AKVX6QAIL35RN5H5AGNAJQFAHY7WU4LVFZ",
+      "amounts": [
+        400000000
+      ],
+      "doc": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seq": 13,
+      "at": 1798096539,
+      "kind": "lot_offered",
+      "lot": 5,
+      "by": "GBTH6B5LKIC553W4GO4YFQ6GQ7VAINNF2OWV43CXCYED5L7EJNOT2UAH",
+      "amounts": [
+        500,
+        5000,
+        31536000,
+        1844752530
+      ],
+      "doc": "15d9f0cc745fd6b97ecac6eab2fb461e86a44460fe42b397c7653e532c08cb6b"
+    },
+    {
+      "seq": 14,
+      "at": 1798096549,
+      "kind": "lot_accepted",
+      "lot": 5,
+      "by": "GBJ2VWLHCLAXYBGUSYFOH53WJFMYMEU4JY2NIKT43VA2ORNRLAA6DJRD",
+      "amounts": [],
+      "doc": "15d9f0cc745fd6b97ecac6eab2fb461e86a44460fe42b397c7653e532c08cb6b"
+    },
+    {
+      "seq": 15,
+      "at": 1798096559,
+      "kind": "lot_approved",
+      "lot": 5,
+      "by": "GDFBT65ODERGY7JFOYTIG7AKVX6QAIL35RN5H5AGNAJQFAHY7WU4LVFZ",
+      "amounts": [
+        400000000
+      ],
+      "doc": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seq": 16,
+      "at": 1798096569,
+      "kind": "lot_offered",
+      "lot": 6,
+      "by": "GBLI4X7KCD3MP6BOHIGRHXPKI7WCVQ5N5IJV4YREUEFUMFT6PPNMKHIW",
+      "amounts": [
+        500,
+        5000,
+        31536000,
+        1844752560
+      ],
+      "doc": "3f529c1f9ef14924c21cfa331097061096f7e5e825ebbf6cccc7f15aba7b66d8"
+    },
+    {
+      "seq": 17,
+      "at": 1798096579,
+      "kind": "lot_accepted",
+      "lot": 6,
+      "by": "GBRJIVSLWHXV2XWX5ZGEJ24JUJSPHGYYVATXP656DE3OWWEUHGB6REZZ",
+      "amounts": [],
+      "doc": "3f529c1f9ef14924c21cfa331097061096f7e5e825ebbf6cccc7f15aba7b66d8"
+    },
+    {
+      "seq": 18,
+      "at": 1798096589,
+      "kind": "lot_approved",
+      "lot": 6,
+      "by": "GDFBT65ODERGY7JFOYTIG7AKVX6QAIL35RN5H5AGNAJQFAHY7WU4LVFZ",
+      "amounts": [
+        400000000
+      ],
+      "doc": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seq": 19,
+      "at": 1798096604,
+      "kind": "lot_offered",
+      "lot": 7,
+      "by": "GBQRPYDCWNW5DN6MWWG7DIJKWFP3I32HFS5SA7SGRM3EFWENCV37CXUY",
+      "amounts": [
+        500,
+        5000,
+        31536000,
+        1844752593
+      ],
+      "doc": "90662350b1f3c7b3c8c877e115d952839e5c07d38a496133339a30174b772f61"
+    },
+    {
+      "seq": 20,
+      "at": 1798096614,
+      "kind": "lot_accepted",
+      "lot": 7,
+      "by": "GARM7PVVGWJQCOSYFJ6WD2KWO6QR6A7I3GJDULONZDNEVSULRNBWIT2G",
+      "amounts": [],
+      "doc": "90662350b1f3c7b3c8c877e115d952839e5c07d38a496133339a30174b772f61"
+    },
+    {
+      "seq": 21,
+      "at": 1798096624,
+      "kind": "lot_approved",
+      "lot": 7,
+      "by": "GDFBT65ODERGY7JFOYTIG7AKVX6QAIL35RN5H5AGNAJQFAHY7WU4LVFZ",
+      "amounts": [
+        400000000
+      ],
+      "doc": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seq": 22,
+      "at": 1798096629,
+      "kind": "lot_offered",
+      "lot": 8,
+      "by": "GBJ2VWLHCLAXYBGUSYFOH53WJFMYMEU4JY2NIKT43VA2ORNRLAA6DJRD",
+      "amounts": [
+        500,
+        5000,
+        31536000,
+        1844752624
+      ],
+      "doc": "1325980335a702c9c4b958e4846fc7ee00700b18725f73ca8f044f7d36df97af"
+    },
+    {
+      "seq": 23,
+      "at": 1798096634,
+      "kind": "lot_accepted",
+      "lot": 8,
+      "by": "GCX33EDOE455HCUWJMBHVIAITAVW7G3T4JANCFKRIRYFVXU2B7GIELPQ",
+      "amounts": [],
+      "doc": "1325980335a702c9c4b958e4846fc7ee00700b18725f73ca8f044f7d36df97af"
+    },
+    {
+      "seq": 24,
+      "at": 1798096639,
+      "kind": "lot_approved",
+      "lot": 8,
+      "by": "GDFBT65ODERGY7JFOYTIG7AKVX6QAIL35RN5H5AGNAJQFAHY7WU4LVFZ",
+      "amounts": [
+        400000000
+      ],
+      "doc": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seq": 25,
+      "at": 1798096644,
+      "kind": "lot_offered",
+      "lot": 9,
+      "by": "GBRJIVSLWHXV2XWX5ZGEJ24JUJSPHGYYVATXP656DE3OWWEUHGB6REZZ",
+      "amounts": [
+        500,
+        5000,
+        31536000,
+        1844752639
+      ],
+      "doc": "04187e07686f91755c6ee0e18a36aab49a29f2659ed2e10a015883080e5de663"
+    },
+    {
+      "seq": 26,
+      "at": 1798096654,
+      "kind": "lot_accepted",
+      "lot": 9,
+      "by": "GAAMFHH72DFUS6WY6TFTMNZTFVQWZXXGRHGMQVDSJ2SUIRCXYSLZKZAO",
+      "amounts": [],
+      "doc": "04187e07686f91755c6ee0e18a36aab49a29f2659ed2e10a015883080e5de663"
+    },
+    {
+      "seq": 27,
+      "at": 1798096659,
+      "kind": "lot_approved",
+      "lot": 9,
+      "by": "GDFBT65ODERGY7JFOYTIG7AKVX6QAIL35RN5H5AGNAJQFAHY7WU4LVFZ",
+      "amounts": [
+        400000000
+      ],
+      "doc": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seq": 28,
+      "at": 1798096664,
+      "kind": "applied",
+      "lot": 9,
+      "by": "GAAMFHH72DFUS6WY6TFTMNZTFVQWZXXGRHGMQVDSJ2SUIRCXYSLZKZAO",
+      "amounts": [
+        1,
+        300000000,
+        285000000,
+        1
+      ],
+      "doc": "19ad15d0045532456f5fa8b1010d83331d783702ed106dd2db0bb70c2469c7c5"
+    },
+    {
+      "seq": 29,
+      "at": 1798096674,
+      "kind": "applied",
+      "lot": 8,
+      "by": "GCX33EDOE455HCUWJMBHVIAITAVW7G3T4JANCFKRIRYFVXU2B7GIELPQ",
+      "amounts": [
+        1,
+        400000000,
+        380000000,
+        1
+      ],
+      "doc": "5dcb712d1441acde15cfa16b04871ff85c60438a833c99daef8a5d693746c949"
+    },
+    {
+      "seq": 30,
+      "at": 1798096684,
+      "kind": "applied",
+      "lot": 7,
+      "by": "GARM7PVVGWJQCOSYFJ6WD2KWO6QR6A7I3GJDULONZDNEVSULRNBWIT2G",
+      "amounts": [
+        1,
+        250000000,
+        237500000,
+        1
+      ],
+      "doc": "32089e78fe628f18078a97676f6b839f30c210daf47b255ec92d6039d91b96ee"
+    },
+    {
+      "seq": 31,
+      "at": 1798096694,
+      "kind": "applied",
+      "lot": 6,
+      "by": "GBRJIVSLWHXV2XWX5ZGEJ24JUJSPHGYYVATXP656DE3OWWEUHGB6REZZ",
+      "amounts": [
+        1,
+        900000000,
+        570000000,
+        2
+      ],
+      "doc": "18fa255048a9e1bd6a19b301f4253202e77adb1420c2870154bb6e044ece6b0f"
+    },
+    {
+      "seq": 32,
+      "at": 1798096709,
+      "kind": "applied",
+      "lot": 5,
+      "by": "GBJ2VWLHCLAXYBGUSYFOH53WJFMYMEU4JY2NIKT43VA2ORNRLAA6DJRD",
+      "amounts": [
+        1,
+        1200000000,
+        760000000,
+        2
+      ],
+      "doc": "ee0a749923fd2f7503fdc9b6ee11cc3ffe4c02b0e634914b22ee78e2920b99d9"
+    },
+    {
+      "seq": 33,
+      "at": 1798096719,
+      "kind": "applied",
+      "lot": 4,
+      "by": "GBQRPYDCWNW5DN6MWWG7DIJKWFP3I32HFS5SA7SGRM3EFWENCV37CXUY",
+      "amounts": [
+        1,
+        800000000,
+        522500000,
+        2
+      ],
+      "doc": "53a0baca2c7bf4e0b4bfa177b16425d6b3d7a9ba2f120aa8dfbe04245b55a4d5"
+    },
+    {
+      "seq": 34,
+      "at": 1798096729,
+      "kind": "applied",
+      "lot": 3,
+      "by": "GBLI4X7KCD3MP6BOHIGRHXPKI7WCVQ5N5IJV4YREUEFUMFT6PPNMKHIW",
+      "amounts": [
+        1,
+        2200000000,
+        1235000000,
+        3
+      ],
+      "doc": "bf58ac7e6f7df5d73daee34895210a52ab8ec929c9a88d2c2734d1965890c20a"
+    },
+    {
+      "seq": 35,
+      "at": 1798096739,
+      "kind": "applied",
+      "lot": 2,
+      "by": "GBTH6B5LKIC553W4GO4YFQ6GQ7VAINNF2OWV43CXCYED5L7EJNOT2UAH",
+      "amounts": [
+        1,
+        3000000000,
+        1710000000,
+        3
+      ],
+      "doc": "6ac2eccb322c514eb44cb2569de9fd99b2ec7fdbeac372bcccf935615f844a5b"
+    },
+    {
+      "seq": 36,
+      "at": 1798096759,
+      "kind": "applied",
+      "lot": 1,
+      "by": "GCJZW5WRSLMS3X5Z55AKMSRRRC3ZCDCU4GLAWRSDANMDP3COWPK77RBJ",
+      "amounts": [
+        1,
+        10000000000,
+        3800000000,
+        9
+      ],
+      "doc": "6ec50e53c34566221082c422a0002be3859bcf64669d8545607e5e9b6e09b31a"
+    },
+    {
+      "seq": 37,
+      "at": 1798096769,
+      "kind": "chain_paid",
+      "lot": 1,
+      "by": "GDFBT65ODERGY7JFOYTIG7AKVX6QAIL35RN5H5AGNAJQFAHY7WU4LVFZ",
+      "amounts": [
+        1,
+        10000000000,
+        1,
+        10000000000,
+        500000000,
+        0,
+        3800000000,
+        1,
+        0,
+        2,
+        3000000000,
+        150000000,
+        150000000,
+        1710000000,
+        1,
+        0,
+        5,
+        1200000000,
+        60000000,
+        60000000,
+        760000000,
+        1,
+        0,
+        8,
+        400000000,
+        20000000,
+        20000000,
+        380000000,
+        1,
+        0,
+        3,
+        2200000000,
+        110000000,
+        110000000,
+        1235000000,
+        1,
+        0,
+        6,
+        900000000,
+        45000000,
+        45000000,
+        570000000,
+        1,
+        0,
+        9,
+        300000000,
+        15000000,
+        15000000,
+        285000000,
+        1,
+        0,
+        4,
+        800000000,
+        40000000,
+        40000000,
+        522500000,
+        1,
+        0,
+        7,
+        250000000,
+        12500000,
+        12500000,
+        237500000,
+        1,
+        0
+      ],
+      "doc": "6ec50e53c34566221082c422a0002be3859bcf64669d8545607e5e9b6e09b31a"
+    },
+    {
+      "seq": 38,
+      "at": 1798096794,
+      "kind": "completion_applied",
+      "lot": 8,
+      "by": "GCX33EDOE455HCUWJMBHVIAITAVW7G3T4JANCFKRIRYFVXU2B7GIELPQ",
+      "amounts": [
+        1799306394
+      ],
+      "doc": "fd60d0748bf1f04978be156dd2e916194391823f947a2c6dcfbb618d0ce85064"
+    },
+    {
+      "seq": 39,
+      "at": 1798096799,
+      "kind": "certified",
+      "lot": 8,
+      "by": "GDRKF3ADHFQTIHUNZIC3EMX6PZ227XEZVZGP3XDQLNV4DTSPT3YVM3VZ",
+      "amounts": [
+        10000000
+      ],
+      "doc": "42d9a70790b9413658cfdc9091b077b044d870c90cb001e16cf9956cdb881176"
+    },
+    {
+      "seq": 40,
+      "at": 1798096799,
+      "kind": "released",
+      "lot": 8,
+      "by": "CCGZKDHXLDUK4CMW35V3A6RFY3NUPI4OUPZ23XOEOGATD3YS27PMBBOX",
+      "amounts": [
+        10000000
+      ],
+      "doc": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seq": 41,
+      "at": 1798096804,
+      "kind": "claimed",
+      "lot": 4,
+      "by": "GDFBT65ODERGY7JFOYTIG7AKVX6QAIL35RN5H5AGNAJQFAHY7WU4LVFZ",
+      "amounts": [
+        1,
+        20000000
+      ],
+      "doc": "19508deaa805b3a9a63c6667119428157b34bbca8cd7303188972e87661fabf0"
+    },
+    {
+      "seq": 42,
+      "at": 1798096814,
+      "kind": "applied",
+      "lot": 9,
+      "by": "GAAMFHH72DFUS6WY6TFTMNZTFVQWZXXGRHGMQVDSJ2SUIRCXYSLZKZAO",
+      "amounts": [
+        2,
+        200000000,
+        100000000,
+        1
+      ],
+      "doc": "8c034db12d7a1405de2f77cc08513ae39db597e58747035a7213c131f1ea90ba"
+    },
+    {
+      "seq": 43,
+      "at": 1798096824,
+      "kind": "applied",
+      "lot": 8,
+      "by": "GCX33EDOE455HCUWJMBHVIAITAVW7G3T4JANCFKRIRYFVXU2B7GIELPQ",
+      "amounts": [
+        2,
+        500000000,
+        250000000,
+        1
+      ],
+      "doc": "2e734b3b3b9432ed6c944f6222774f2ff342d4445a10d72456f0f0e28ff6162b"
+    },
+    {
+      "seq": 44,
+      "at": 1798096834,
+      "kind": "applied",
+      "lot": 7,
+      "by": "GARM7PVVGWJQCOSYFJ6WD2KWO6QR6A7I3GJDULONZDNEVSULRNBWIT2G",
+      "amounts": [
+        2,
+        150000000,
+        75000000,
+        1
+      ],
+      "doc": "e214a11e69525e90ca4d9b369afc153048e911ace1a8b95d916898da200f954b"
+    },
+    {
+      "seq": 45,
+      "at": 1798096849,
+      "kind": "applied",
+      "lot": 6,
+      "by": "GBRJIVSLWHXV2XWX5ZGEJ24JUJSPHGYYVATXP656DE3OWWEUHGB6REZZ",
+      "amounts": [
+        2,
+        500000000,
+        150000000,
+        2
+      ],
+      "doc": "9c2ecc7c7c9ceca3e9f2b0ad18a91ed852625defd9715ef2711582689ea9a80c"
+    },
+    {
+      "seq": 46,
+      "at": 1798096864,
+      "kind": "applied",
+      "lot": 5,
+      "by": "GBJ2VWLHCLAXYBGUSYFOH53WJFMYMEU4JY2NIKT43VA2ORNRLAA6DJRD",
+      "amounts": [
+        2,
+        900000000,
+        200000000,
+        2
+      ],
+      "doc": "e7ebad6b4661151563f52bece520b3cac4e46a96afd4474a60a3408f1a8dba3a"
+    },
+    {
+      "seq": 47,
+      "at": 1798096874,
+      "kind": "applied",
+      "lot": 4,
+      "by": "GBQRPYDCWNW5DN6MWWG7DIJKWFP3I32HFS5SA7SGRM3EFWENCV37CXUY",
+      "amounts": [
+        2,
+        250000000,
+        50000000,
+        2
+      ],
+      "doc": "77a56213136a35d63551010e05a7519dbf41be297841231ca0c5dbf96622fe52"
+    },
+    {
+      "seq": 48,
+      "at": 1798096879,
+      "kind": "applied",
+      "lot": 3,
+      "by": "GBLI4X7KCD3MP6BOHIGRHXPKI7WCVQ5N5IJV4YREUEFUMFT6PPNMKHIW",
+      "amounts": [
+        2,
+        625000000,
+        62500000,
+        3
+      ],
+      "doc": "67fd08191e15e1172a95ff369d3263f10e4d8a0e0058fb0d6fca9f39a32c74d2"
+    },
+    {
+      "seq": 49,
+      "at": 1798096884,
+      "kind": "applied",
+      "lot": 2,
+      "by": "GBTH6B5LKIC553W4GO4YFQ6GQ7VAINNF2OWV43CXCYED5L7EJNOT2UAH",
+      "amounts": [
+        2,
+        1250000000,
+        175000000,
+        3
+      ],
+      "doc": "58090a745a73f1ea6e2232948aa1faac833174e9b82e50489bcf7f87ea03e99d"
+    },
+    {
+      "seq": 50,
+      "at": 1798096894,
+      "kind": "applied",
+      "lot": 1,
+      "by": "GCJZW5WRSLMS3X5Z55AKMSRRRC3ZCDCU4GLAWRSDANMDP3COWPK77RBJ",
+      "amounts": [
+        2,
+        3125000000,
+        500000000,
+        9
+      ],
+      "doc": "aa2e8ac45f0c73f1ad0eb4ee794eeb21c1bfaf4b8a04719f56d4ea90f09798eb"
+    },
+    {
+      "seq": 51,
+      "at": 1798096899,
+      "kind": "paid_early",
+      "lot": 7,
+      "by": "GBQRPYDCWNW5DN6MWWG7DIJKWFP3I32HFS5SA7SGRM3EFWENCV37CXUY",
+      "amounts": [
+        2,
+        75000000,
+        73500000,
+        1500000
+      ],
+      "doc": "e214a11e69525e90ca4d9b369afc153048e911ace1a8b95d916898da200f954b"
+    }
+  ],
+  "tip": "de7302e49434516d7f7706c6fe9455b2edb3d458d580e640a21f4f39b182d295"
+}

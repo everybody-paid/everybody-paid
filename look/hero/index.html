@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everybody Paid</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="icon" href="../sign/favicon.svg">
+<style>
+  @font-face { font-family: 'Archivo'; src: url('../fonts/Archivo-Variable.ttf') format('truetype'); font-weight: 100 900; font-stretch: 62% 125%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  header, main { max-width: 70rem; margin-inline: auto; padding: 0 1.25rem; }
+  header { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+  header picture img { height: clamp(22px, 6vw, 30px); display: block; }
+  .test { white-space: nowrap; font-size: .8125rem; color: var(--soft); border: 1px solid var(--line); border-radius: 99px; padding: .15rem .7rem; }
+  main { display: grid; grid-template: 'say' auto 'chain' auto 'do' auto / minmax(0, 1fr); gap: 0 2.5rem; align-content: center; min-height: calc(100vh - 64px); }
+  .say { grid-area: say; }
+  .do { grid-area: do; }
+  @media (min-width: 52rem) { main { grid-template: 'say chain' auto 'do chain' auto / 1fr 1fr; } .say { align-self: end; } .do { align-self: start; } }
+  h1 { font-size: clamp(3rem, 7.4vw, 6rem); line-height: .94; margin: 0 0 1.25rem; }
+  .line { font-size: clamp(1.25rem, 2.2vw, 1.625rem); line-height: 1.35; max-width: 28ch; margin: 0 0 2rem; }
+  .go { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.5rem; }
+  .go a { display: inline-flex; align-items: center; min-height: 52px; padding: 0 1.5rem; border-radius: 14px; font-weight: 650; text-decoration: none; }
+  .go .first { background: var(--accent); color: var(--accent-ink); }
+  .go .second { border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+  .why { font-size: .875rem; color: var(--soft); max-width: 46ch; }
+  #chain { grid-area: chain; align-self: center; }
+  #chain svg { display: block; width: 100%; height: auto; max-height: calc(100vh - 96px); }
+  @media (max-width: 52rem) { #chain svg { max-height: 52vh; margin-bottom: 1.25rem; } h1 { margin-top: 1rem; } }
+</style>
+<header>
+  <picture><source srcset="../sign/lockup-on-dark.svg" media="(prefers-color-scheme: dark)"><img src="../sign/lockup.svg" alt="Everybody Paid"></picture>
+  <span class="test">test network</span>
+</header>
+<main>
+  <section class="say">
+    <h1 class="big">Everybody<br>Paid</h1>
+    <p class="line">The client pays once. The builder, the electrician and the painter all get their money in the same second.</p>
+  </section>
+  <div id="chain"></div>
+  <section class="do">
+    <p class="go"><a class="first" href="/sign-in">Start your site</a><a class="second" href="/sample">Open the sample</a></p>
+    <p class="why">A project bank account does this too. In Wales, setting one up typically takes 4 to 6 weeks
+      (<a href="https://www.gov.wales/wppn-010-project-bank-accounts-html">WPPN 010</a>). Here it takes a sign-up and a
+      fingerprint. This is not a bank account.</p>
+  </section>
+</main>
+<script type="module">
+  // ?t=2.3 freezes one frame (for filming); without it the chain plays. No data: no payment has been read yet.
+  import { chainFrame, play } from './chain.js';
+  const node = document.getElementById('chain');
+  const t = new URLSearchParams(location.search).get('t');
+  window.renderAt = (seconds) => { node.innerHTML = chainFrame(seconds); };
+  if (t === null) play(node); else window.renderAt(Number(t));
+</script>
+</html>

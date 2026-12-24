@@ -1,0 +1,17 @@
+target/
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.sqlite*
+.stellar/
+.soroban/
+stellar-config/
+identity/
+.DS_Store
+/data/
+/out/
+__pycache__/
+.wrangler/
+deploy/settings.env

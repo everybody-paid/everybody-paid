@@ -1,0 +1,51 @@
+# Its own workspace: the contracts build with their own profile and lock file.
+[workspace]
+
+[package]
+name = "holdback"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+rust-version = "1.91"
+publish = false
+
+[dependencies]
+anyhow = "1"
+axum = "0.8"
+base64 = "0.22"
+chacha20poly1305 = "0.10"
+ed25519-dalek = "3"
+futures-util = { version = "0.3", default-features = false }
+getrandom = "0.3"
+hex = "0.4"
+hmac = "0.12"
+krilla = { version = "0.8", default-features = false }
+p256 = { version = "0.13", features = ["ecdsa"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+rusqlite = { version = "0.44", features = ["bundled", "fallible_uint"] }
+rustybuzz = "0.20"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+stellar-xdr = { version = "=30.0.0", default-features = false, features = ["std", "base64"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "time", "sync", "signal", "fs", "io-util"] }
+tower-http = { version = "0.6", features = ["fs"] }
+unicode-bidi = "0.3"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+# A release build without the slow whole-program step, so that a judge's first start is short.
+[profile.quick]
+inherits = "release"
+opt-level = 1
+debug = 0
+codegen-units = 16
+lto = false
+incremental = false
+overflow-checks = true
+panic = "unwind"
+
+# Money arithmetic must stop, not wrap.
+[profile.release]
+overflow-checks = true
+lto = "thin"
+strip = "symbols"

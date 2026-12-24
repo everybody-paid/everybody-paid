@@ -1,0 +1,14 @@
+[package]
+name = "holdback-books"
+description = "The money arithmetic of one Holdback site: plain Rust, no network, no dependencies"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+doctest = false
+
+[dev-dependencies]
+proptest = { version = "1.12", default-features = false, features = ["std"] }

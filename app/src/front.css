@@ -1,0 +1,39 @@
+/* The first screen carries the cover: one field of lime, ink type, the sign, and the payment on an ink stage. */
+.app.poster { color-scheme: light; --bg: #c6f432; --panel: #ffffff; --ink: #0d0f0a; --soft: #2c3512; --line: rgb(13 15 10 / .18); --accent-text: #0d0f0a; --accent-wash: #dcf77f; --color-background-body: #c6f432; --color-text-primary: #0d0f0a; --color-text-secondary: #2c3512; min-height: 100dvh; background: var(--bg); color: var(--ink); }
+html:has(.app.poster) { background: #c6f432; }
+.poster .top { background: #c6f432; backdrop-filter: none; border-bottom-color: transparent; padding-inline: max(1rem, calc((100% - 72rem) / 2)); }
+.poster .testtag { border-color: rgb(13 15 10 / .35); }
+.poster main { max-width: 72rem; justify-content: center; }
+
+.front { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 3.5rem; align-items: center; }
+.pitch { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
+.pitch h1 { display: flex; flex-direction: column; font-size: clamp(3.4rem, 8.2vw, 6.6rem); line-height: .9; letter-spacing: -0.05em; font-weight: 880; overflow-wrap: normal; }
+.pitch h1 .last { display: flex; align-items: flex-end; gap: .28em; white-space: nowrap; }
+.bigsign { display: inline-block; flex: none; width: .72em; height: .72em; background: currentColor; -webkit-mask: url('/sign.svg') center / contain no-repeat; mask: url('/sign.svg') center / contain no-repeat; }
+.pitch .line { font-size: clamp(1.3rem, 2.3vw, 1.8rem); line-height: 1.25; letter-spacing: -0.015em; font-weight: 700; max-width: 31rem; text-wrap: balance; }
+.pitch .actions { --color-accent: #0d0f0a; --color-on-accent: #c6f432; }
+.pitch .actions button { min-height: 52px; padding-inline: 1.4rem; border-radius: 14px; font-weight: 700; }
+.pitch .actions button:last-child { box-shadow: inset 0 0 0 2px #0d0f0a; }
+.pitch .aside { font-size: .8125rem; color: var(--soft); max-width: 30rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.source-link { white-space: nowrap; }
+.pitch .aside .icon { display: inline; vertical-align: -1px; }
+
+.stage { --bg: #0d0f0a; --panel: #1b1e15; --ink: #f3f5ea; --soft: #a7ac97; --line: #2c3022; --accent-text: #c6f432; color-scheme: dark; display: flex; flex-direction: column; gap: .85rem; align-items: stretch; box-sizing: border-box; width: 100%; max-width: 31rem; justify-self: center; padding: 1.5rem 1.5rem 1rem; border-radius: 32px; background: #0d0f0a; color: #f3f5ea; box-shadow: 0 30px 60px -20px rgb(13 15 10 / .45); }
+.stage > div:first-child { aspect-ratio: 600 / 640; }
+.stage > div svg { display: block; width: 100%; height: auto; }
+.stage .press { min-height: 64px; font: 800 1.3rem/1 var(--display); font-stretch: 112%; letter-spacing: -0.01em; border: 0; border-radius: 18px; background: #c6f432; color: #0d0f0a; cursor: pointer; transition: transform .12s cubic-bezier(.2, .8, .2, 1); }
+.stage .press:hover:not(:disabled) { transform: translateY(-2px); }
+.stage .press:active:not(:disabled) { transform: scale(.98); }
+.stage .press:disabled { background: #2c3022; color: #c6f432; cursor: progress; }
+.stage .proof { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .1rem 1rem; min-height: 64px; font-size: .8125rem; color: var(--soft); text-align: center; }
+.stage .proof a { display: inline-flex; align-items: center; gap: .25rem; min-height: 32px; }
+
+/* On a phone the chain comes right after the line: something moves before anything has to be read. */
+@media (max-width: 860px) {
+  .front { display: flex; flex-direction: column; align-items: stretch; gap: 1.25rem; }
+  .front .pitch { display: contents; }
+  .front .pitch h1 { font-size: clamp(2.75rem, 14.6vw, 5.5rem); }
+  .front .stage { order: 1; align-self: center; padding: 1rem 1rem .5rem; border-radius: 26px; }
+  .front .pitch .actions { order: 2; display: grid; grid-template-columns: 1fr 1fr; }
+  .front .pitch .aside { order: 3; }
+}

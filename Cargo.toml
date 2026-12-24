@@ -1,0 +1,32 @@
+[workspace]
+resolver = "2"
+members = ["contracts/books", "contracts/rules", "contracts/site", "contracts/factory"]
+# service joins here when its first code is written.
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+rust-version = "1.91"
+publish = false
+
+[workspace.dependencies]
+# 28.0.0 and not 30.x: stellar-tokens 0.8.0 (the test vault) asks for ^28, stellar-cli 25.2 builds it,
+# and a contract built with it was run on testnet under protocol 30 on 23 December 2026.
+soroban-sdk = "=28.0.0"
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true
+
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0

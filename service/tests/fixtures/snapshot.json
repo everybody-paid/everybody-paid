@@ -1,0 +1,141 @@
+{
+ "cases": [
+  {
+   "amount": "0",
+   "awarded": "0",
+   "before_completion": true,
+   "by": "GDX5HS4SGRRAYOIPIP77NFVHJZ43YLN4ELNXHBRPGKHWSNXMBR7BKJ3A",
+   "by_client": false,
+   "contested_at": "1798038568",
+   "doc": "320b7085965b342625dfbc387c39a577ffc544d88ddc0ba0b2dd16e6d3f4bb6d",
+   "id": 1,
+   "kind": 0,
+   "lot": 2,
+   "opened_at": "1798038563",
+   "status": 2
+  },
+  {
+   "amount": "0",
+   "awarded": "40000000",
+   "before_completion": false,
+   "by": "GCE3W6RTOTOT424JQKGAFXZS6SBM7KXJPOYRGWRANXKL624LOZWK2DUU",
+   "by_client": true,
+   "contested_at": "1798038628",
+   "doc": "09458baccebad82f38c690e7aafc7fe411c9974e6670b201714e6aaca6e555f9",
+   "id": 2,
+   "kind": 0,
+   "lot": 2,
+   "opened_at": "1798038623",
+   "status": 2
+  }
+ ],
+ "client": "GCE3W6RTOTOT424JQKGAFXZS6SBM7KXJPOYRGWRANXKL624LOZWK2DUU",
+ "complete": true,
+ "health": {
+  "in_account": "200000000",
+  "in_vault": "0",
+  "owed": "200000000"
+ },
+ "lots": [
+  {
+   "applied_at": "0",
+   "approved": true,
+   "awarded": "0",
+   "completed_at": "0",
+   "defects_end": "0",
+   "depth": 0,
+   "due": "0",
+   "from_above": "0",
+   "gains": "0",
+   "held": "200000000",
+   "id": 1,
+   "invoices": 1,
+   "open_cases": [],
+   "paid_in": "500000000",
+   "parent": null,
+   "passed_down": "300000000",
+   "payer": "GCE3W6RTOTOT424JQKGAFXZS6SBM7KXJPOYRGWRANXKL624LOZWK2DUU",
+   "payout": "GDX5HS4SGRRAYOIPIP77NFVHJZ43YLN4ELNXHBRPGKHWSNXMBR7BKJ3A",
+   "refunded": "0",
+   "released": "0",
+   "reserved": "0",
+   "returned_above": "0",
+   "shares": "0",
+   "status": 1,
+   "terms": {
+    "certifier": "GD3C4PFZTK5MDJK32NMVRQYZJOUQCCDW5CG6RZBBA23H5CZQ7EGYMV6U",
+    "deed": "14cb3edaa3acfa30014d8b30002f47192552cc430bbf7240a9b3a31275e66471",
+    "defects": "60",
+    "first_bps": 5000,
+    "label": "main works",
+    "long_stop": "1798042123",
+    "payee": "GDX5HS4SGRRAYOIPIP77NFVHJZ43YLN4ELNXHBRPGKHWSNXMBR7BKJ3A",
+    "rate_bps": 500
+   }
+  },
+  {
+   "applied_at": "1798038578",
+   "approved": true,
+   "awarded": "40000000",
+   "completed_at": "1798038606",
+   "defects_end": "1798038666",
+   "depth": 1,
+   "due": "0",
+   "from_above": "300000000",
+   "gains": "0",
+   "held": "0",
+   "id": 2,
+   "invoices": 1,
+   "open_cases": [],
+   "paid_in": "0",
+   "parent": 1,
+   "passed_down": "0",
+   "payer": "GDX5HS4SGRRAYOIPIP77NFVHJZ43YLN4ELNXHBRPGKHWSNXMBR7BKJ3A",
+   "payout": "GB7GELZQBJSXEBUSJJOEDAXSIQIHYVLWGLDLLPGQFNLDLFURBLUNOKS4",
+   "refunded": "0",
+   "released": "260000000",
+   "reserved": "0",
+   "returned_above": "0",
+   "shares": "0",
+   "status": 4,
+   "terms": {
+    "certifier": "GD3C4PFZTK5MDJK32NMVRQYZJOUQCCDW5CG6RZBBA23H5CZQ7EGYMV6U",
+    "deed": "f9e09d31a8d62c5e909ed8020147d492c7686a8777c2d7e4277ae412575b9d8c",
+    "defects": "60",
+    "first_bps": 5000,
+    "label": "electrical works",
+    "long_stop": "1798042123",
+    "payee": "GB7GELZQBJSXEBUSJJOEDAXSIQIHYVLWGLDLLPGQFNLDLFURBLUNOKS4",
+    "rate_bps": 500
+   }
+  }
+ ],
+ "proposals": [],
+ "site": "CBI6SPX2H4BYYRC3UKE632CNC25QAWLT5MLMKEGCAWR7SCYPULDGBYXF",
+ "state": {
+  "cases": 2,
+  "changes": 0,
+  "lots": 2,
+  "owed": "200000000",
+  "seq": 21,
+  "tip": "ba15a749fcafe6b25fb2a7dd197865312130bc19d07e55c132b1a92821374357"
+ },
+ "terms": {
+  "adjudicators": [
+   "GBXO2ISUM6EIU2OKIUMHXVSUCCUBJ6QN4433S2EKV2WHY37VHHLOJRGG",
+   "GAJ4ZIOZRJSZBAFBHTFY3QBZQTDS3RBFF52E7MO6ODZSHFUN6WWT6PIG"
+  ],
+  "client": "GCE3W6RTOTOT424JQKGAFXZS6SBM7KXJPOYRGWRANXKL624LOZWK2DUU",
+  "deed": "1d9f021359ed06e567ee40142b4ed52a2e75319b46570637c658bb6e280e08fb",
+  "min_own_bps": 2000,
+  "periods": {
+   "answer": "28",
+   "certify": "28",
+   "decide": "28",
+   "object": "28"
+  },
+  "title": "Riverside School",
+  "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+  "vault": null
+ }
+}

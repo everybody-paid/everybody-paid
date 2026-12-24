@@ -1,0 +1,221 @@
+{
+  "network": "testnet",
+  "date": "2026-12-23",
+  "factory": "CCFR6GIGDVA5CARLWE2TAVNKIY3VATVIBYFW645MCBO53GAKHQJF52FU",
+  "note": "Test money. Refused calls were simulated, not sent.",
+  "results": [
+    {
+      "attempt": "the adjudicator alone makes a friend the client",
+      "site": "CDFWYJ32MRVWNYVU2DLZ5MINFHRIAHJBQE5BWLKL6QE5P4G3II5WZT5X",
+      "contract_error": 31
+    },
+    {
+      "attempt": "the adjudicator who proposed him awards it",
+      "site": "CDFWYJ32MRVWNYVU2DLZ5MINFHRIAHJBQE5BWLKL6QE5P4G3II5WZT5X",
+      "contract_error": 20
+    },
+    {
+      "attempt": "pass the client's security down after completion",
+      "site": "CBGXCYUAPXLAFREAFAF746JNO5AZXBBB3P54S22TKNIEATZLYQDQJCB7",
+      "from_above": "0",
+      "still_held_on_lot_1": "50000000"
+    },
+    {
+      "attempt": "a stranger carries out the older proposal",
+      "site": "CD2ZWMMN2E3TCFZ4WJ43IBDEWO5RHQLUX6XI43IN4SCMQ5DKDEHXOPX7",
+      "contract_error": 30
+    },
+    {
+      "attempt": "the client claims the main contractor's own money",
+      "site": "CBEW6TTCC35O2RXCOGTP762NFSHOWIXFTZTT7PZUTK4F43FDLC47DZTO",
+      "contract_error": 20
+    }
+  ],
+  "transactions": [
+    {
+      "step": "client trusts USDC",
+      "tx": "8fa5ab9d07a15a121785626849746a46ba8a1ccb3e223143d5491fcc98dd8d87",
+      "fee_xlm": "0.0000100"
+    },
+    {
+      "step": "main trusts USDC",
+      "tx": "7068f543d6db4818b85527e92dabe66c1f2472b1e218b3ad0590feb1de762b81",
+      "fee_xlm": "0.0000100"
+    },
+    {
+      "step": "sub trusts USDC",
+      "tx": "d0bca3dd390d9beffb8a23a6796bc7d617111c4c62b9b6198424c2a192156ad3",
+      "fee_xlm": "0.0000100"
+    },
+    {
+      "step": "friend trusts USDC",
+      "tx": "874129a43e156b9b13c3998287aff87b42505ecd9f4779950407f608bbbf17fd",
+      "fee_xlm": "0.0000100"
+    },
+    {
+      "step": "client buys USDC",
+      "tx": "419eceffe0b5f958abc1108cb3884fe1bb8fe635423dd3c4b91359c242dd26da",
+      "fee_xlm": "0.0000100"
+    },
+    {
+      "step": "main buys USDC",
+      "tx": "0f2b54b3ed70f5208dcd92dfe370197374b617899da2c4a9cd52bd8cfd96f01c",
+      "fee_xlm": "0.0000100"
+    },
+    {
+      "step": "open the site: attack one",
+      "tx": "528c8d8214abba338e19c89e588addfc6d736d4b56ccfac2016318804fd54a67",
+      "fee_xlm": "0.3674575"
+    },
+    {
+      "step": "client offers lot 1",
+      "tx": "ad3ab1da571e8f7a5e0354b39c5e5f1c6b5fb3bdbeead49916d87dcf39dc758e",
+      "fee_xlm": "0.4796248"
+    },
+    {
+      "step": "main contractor accepts",
+      "tx": "f4deb0fe504424365113aa0f38c0d6135b1ea0ac77483def233a3afa44147b1b",
+      "fee_xlm": "0.0493953"
+    },
+    {
+      "step": "invoice of 200",
+      "tx": "74a97a7452af5de00241ab8f7f746c02206258467f98286098f3945594f2d742",
+      "fee_xlm": "0.0217506"
+    },
+    {
+      "step": "adjudicator proposes a change",
+      "tx": "b4d30c5e78246cb2fda7e072bff9d874406f746aaf3b966cc1f59879dccab29b",
+      "fee_xlm": "0.1805855"
+    },
+    {
+      "step": "adjudicator proposes a change",
+      "tx": "bdb571a3e68a39aefcd47b7411e217baee50c31a074884a3bcc4c2f79445b87f",
+      "fee_xlm": "0.1421573"
+    },
+    {
+      "step": "even with the main contractor's signature",
+      "tx": "19629598b84c11f33400b598f94f8c893b3494ea963fcb440026c3b0bfb89bd4",
+      "fee_xlm": "0.0163271"
+    },
+    {
+      "step": "the friend becomes the client",
+      "tx": "492dbe42b0bbaf247f925660abf59044cc02c9e500243f7214aae34c5b43363e",
+      "fee_xlm": "0.0291434"
+    },
+    {
+      "step": "the friend claims everything held",
+      "tx": "c16bbec6f339b3ae85e8ed0892fb226f621bfeb4022f0e77300119323c03d661",
+      "fee_xlm": "0.1790888"
+    },
+    {
+      "step": "open the site: attack two",
+      "tx": "632829731f7f5292d2f008e6f93b30dab9f7517887536105d06251f5a54d3d34",
+      "fee_xlm": "0.3674575"
+    },
+    {
+      "step": "client offers lot 1",
+      "tx": "35d99102dd7a6bea681381bdafe995ddce09b144e849ed3ef93dbccea2cb0387",
+      "fee_xlm": "0.4796248"
+    },
+    {
+      "step": "main contractor accepts",
+      "tx": "7fda1fd11b8ddb96c26ecc207cd2ab6027a291685c3de0f5a3d4bfe84af8a986",
+      "fee_xlm": "0.0493953"
+    },
+    {
+      "step": "invoice of 200",
+      "tx": "bd39b245be002b818eb2a8343e1883b736270e30c1119c565e3753c9188f912d",
+      "fee_xlm": "0.0217505"
+    },
+    {
+      "step": "main contractor offers lot 2",
+      "tx": "4156ce46a44bc595d93812da5de6887e002c106a2e17c57ee2e41694baedccd8",
+      "fee_xlm": "0.4825019"
+    },
+    {
+      "step": "subcontractor accepts",
+      "tx": "2f087f50b4368829fc56babd5ad5be541b0daf716bf395304516bc73494893c7",
+      "fee_xlm": "0.0494179"
+    },
+    {
+      "step": "client approves lot 2",
+      "tx": "01dd9246795b71e7683aa12a5adfab317d1a575b8b77ad37d819eb26d790bdf2",
+      "fee_xlm": "0.0006932"
+    },
+    {
+      "step": "engineer certifies lot 1",
+      "tx": "e277758d0b63c1309c9d79f252e574d69aa34928be5565fc4f7d62e7454efdba",
+      "fee_xlm": "0.0012335"
+    },
+    {
+      "step": "invoice of 100",
+      "tx": "068e8e08013988851d440de3aff33348419c3167e39adaafdfff5d46bf09a2b7",
+      "fee_xlm": "0.0016155"
+    },
+    {
+      "step": "open the site: attack three",
+      "tx": "4922558e6f57ac491aef98474e448abd121a3fbb48a21001c331f18e8b9d7d00",
+      "fee_xlm": "0.3674574"
+    },
+    {
+      "step": "client offers lot 1",
+      "tx": "f1b1f9f54f62674bd51f0316dc584b0dfe21f716a34c50554518546fda1702fd",
+      "fee_xlm": "0.4796248"
+    },
+    {
+      "step": "main contractor accepts",
+      "tx": "a587a09f9a709f72bd849ff2d22c620a29cdf99303d1860afd880155eeaeb1e9",
+      "fee_xlm": "0.0494860"
+    },
+    {
+      "step": "adjudicator proposes a change",
+      "tx": "d31a993f9939507f401b75cf768cbf57841976901f775175def9584b2d0e52a6",
+      "fee_xlm": "0.1838046"
+    },
+    {
+      "step": "adjudicator proposes a change",
+      "tx": "3a8cb9812a23e5759c6357f85a0ba8ee0f310a5644d77f47a2be8f81ea0488a1",
+      "fee_xlm": "0.1453048"
+    },
+    {
+      "step": "client signs the newer one",
+      "tx": "203ebb3553f23077fddf3821a2370e5ee0e2f949457f067e69fed8443c4e548e",
+      "fee_xlm": "0.0163545"
+    },
+    {
+      "step": "the newer one is carried out",
+      "tx": "88f872b311bb0237e6ecc1d4f60033e32b3232ee10e00f5878e5c0d48eb131f1",
+      "fee_xlm": "0.0496232"
+    },
+    {
+      "step": "open the site: attack four",
+      "tx": "cec027c13f7f24521c1efb0837a6e57efec8c434c203774eeeba7ee47b255be3",
+      "fee_xlm": "0.3681428"
+    },
+    {
+      "step": "client offers lot 1",
+      "tx": "532fbf65cb041ff2fcccfbd693c6fd4c4c4abb1428079b45fa66296305243453",
+      "fee_xlm": "0.4805208"
+    },
+    {
+      "step": "main contractor accepts",
+      "tx": "e5bcdcf6b811e9f82f65085b872c331415d6450ffb7e4e4846dff2b6ec67e2eb",
+      "fee_xlm": "0.0494860"
+    },
+    {
+      "step": "main contractor offers lot 2",
+      "tx": "9d724b3e544dbb8cd9280432beedbc60477b1a2420359c3776c99501bc1971ae",
+      "fee_xlm": "0.4834032"
+    },
+    {
+      "step": "subcontractor accepts",
+      "tx": "e5a9035a32832ba5113e3957e8fc572ac4ee8bfa44f654fc7012c8e192b7dcca",
+      "fee_xlm": "0.0495086"
+    },
+    {
+      "step": "invoice of 100",
+      "tx": "4846d8f32e51c87af59449df462e2f6353b8ed92c9616e202607b986a638ebd3",
+      "fee_xlm": "0.0218104"
+    }
+  ]
+}

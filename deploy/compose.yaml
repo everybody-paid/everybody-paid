@@ -1,0 +1,56 @@
+# docker compose -f deploy/compose.yaml --env-file deploy/settings.env up -d --build
+# Add `--profile caddy` when the server has no reverse proxy of its own. docs/RUNBOOK.md has the rest.
+name: everybodypaid
+services:
+  app:
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    image: everybodypaid:${TAG:-latest}
+    restart: unless-stopped
+    mem_limit: 512m
+    memswap_limit: 512m
+    pids_limit: 256
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    stop_grace_period: 75s
+    environment:
+      # Passkeys are bound to this name. Choose it before the first sign-up and keep it.
+      HOLDBACK_ORIGIN: https://${SITE_HOST:?set SITE_HOST in deploy/settings.env}
+      HOLDBACK_TRUST_PROXY: "1"
+      HOLDBACK_MAIL: ${HOLDBACK_MAIL:-file:/data/mail}
+      HOLDBACK_MAIL_FROM: ${HOLDBACK_MAIL_FROM:-}
+      SCRIBASE_MAIL_SEND_KEY: ${SCRIBASE_MAIL_SEND_KEY:-}
+      HOLDBACK_ALARM_EMAIL: ${HOLDBACK_ALARM_EMAIL:-}
+      HOLDBACK_PUSH_SUBJECT: ${HOLDBACK_PUSH_SUBJECT:-}
+      HOLDBACK_METRICS_TOKEN: ${HOLDBACK_METRICS_TOKEN:-}
+      HOLDBACK_FACTORY: ${HOLDBACK_FACTORY:-}
+      HOLDBACK_SAMPLE_SITE: ${HOLDBACK_SAMPLE_SITE:-}
+      # 0 switches off the payment anybody can press on the front page.
+      HOLDBACK_SAMPLE_PRESS: ${HOLDBACK_SAMPLE_PRESS:-1}
+    volumes:
+      - data:/data
+      - backup:/backup
+    ports: ["127.0.0.1:${PORT:-8787}:8787"]
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "5" } }
+
+  caddy:
+    profiles: [caddy]
+    image: caddy:2
+    restart: unless-stopped
+    mem_limit: 128m
+    environment:
+      SITE_HOST: ${SITE_HOST}
+      UPSTREAM: app:8787
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    ports: ["80:80", "443:443"]
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+
+volumes:
+  data:
+  backup:
+  caddy-data:
+  caddy-config:

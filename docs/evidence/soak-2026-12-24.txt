@@ -1,0 +1,71 @@
+scripts/soak.mjs, 24 December 2026: release build as on the server (Linux arm64 container), Stellar testnet, 30 minutes.
+
+    0s service up, start 1, after 0.6 s
+   61s three companies registered, one project, one invitation, one file
+  180s playing a three-company project with periods of seconds (holdback demo)
+  249s pressed: three companies paid in 8.3 s, tx f3a3b6ef583668c4fcb54dc5d921def81d615e1fa29ee60a8cb5caba3d0b498f
+  319s pressed: three companies paid in 10.6 s, tx 97aa9393213e133d0dc50399ac90ba194850295bc1f6aff99940c3287afa9487
+  387s demo ended with 0: Record        21 entries, checked against the chain: |               21 entries recomputed, hash d8f078a3dafe53e7c01d40e4e309fe7b7df471ccc106bc95bb4242109cd1c5ad |               the site was opened by our factory a
+  389s pressed: three companies paid in 9.7 s, tx 94a80daf671395c1b3bdea8b2e2d01cc7f3026b041286b7addd810f1815676f2
+  454s pressed: three companies paid in 4.3 s, tx 03fa423bc5042a2629203136d8eb53d666b28dcc349f01a95462b57cab5c67c1
+  519s pressed: three companies paid in 5.0 s, tx bc88922ff7565310a004cbfd6c92d232ebfd23ddd85d46572c35c7e4b5a83fdf
+  540s KILL the service
+  585s service up, start 2, after 0.5 s
+  644s pressed: three companies paid in 5.3 s, tx fe11e5292c2ce34dbd26e5526984fc1d7dcda6a47f04e46dacbfa1abda819704
+  709s pressed: three companies paid in 4.1 s, tx e4b390b376a606fb87f89cea942ab78e5f9f5a353c7147aa34a440713e0d430e
+  774s pressed: three companies paid in 5.0 s, tx d4d4255dc06054c71a9977b7dc15a4262fd7b4a8fe2a39198a411b08b4f347b2
+  840s CUT the network for three minutes
+ 1020s network back
+ 1079s pressed: three companies paid in 5.0 s, tx a1ad45a648f13b3fd696f7491884cab7b43522ef148054cbad5b6cb42d1c2d00
+ 1144s pressed: three companies paid in 4.3 s, tx c997b1719c633d7fd7a311d289deb8d33285b81debb2d23599839b16504580de
+ 1209s pressed: three companies paid in 5.0 s, tx 981dfa6d91eac0ca5eedb4f8cbd5097b8cb98068b7df17d0a7ef84383675b27b
+ 1260s backup: Backup written to /w/target/soak/backup; a trial restore of it: restored 3 users, 349 entries, 1 files, all checked
+ 1267s check before the loss: ok  CAVHQ2LAT7ESMAHGPQVNM3ZBUZ7QOW4V4JHGLC7TLNXEQ3MUA5WJHIFH: 11 of 11 entries, hash equal, owed 0.00 by the contract and 0.00 by the record, 0.00 in the account
+ok  CB23KG66UKQYKGV6DJSDR4FZFIQCRWSNEGNKHWNGHKATOXV4K654SJFT: 20 of 20 entries, hash equal, owed 10.00 by the contract and 10.00 by the record, 10.00 in the account
+ok  CBWYLEGHMOCC7JBP4D2B732GAVDVTYCLRVHAWH6QCKNGUOGGSWFUFCYO: 3 of 3 entries, hash equal, owed 0.00 by the contract and 0.00 by the record, 0.00 in the account
+ok  CCXC454K6ONRWE3X2ZCUMCCH775O4FRU4MVP3R42DH2TBYLXJ4FN4FW3: 129 of 129 entries, hash equal, owed 2.00 by the contract and 2.00 by the record, 2.00 in the account
+ok  CD5AI3KZA5XAG6Y55PNUGDIJ7PMOAQ2PG7STXXM7LYZFFVCZILYO5W46: 21 of 21 entries, hash equal, owed 20.00 by the contract and 20.00 by the record, 20.00 in the account
+ok  CD6W4H4CD4TMTBVHU7KV6CPAWJBHWQYCJT62OV3N7KNQOMTBFZNXD74K: 63 of 63 entries, hash equal, owed 60.00 by the contract and 60.00 by the record, 60.00 in the account
+ok  CDHUX2MVP6UVOERQII4LWLGULZQMQYIXEXDPEHXY3FCPCCQUWUULDOTJ: 51 of 51 entries, hash equal, owed 49.00 by the contract and 49.00 by the record, 49.00 in the account
+ok  CDPXHZPS633CTX4T5SRZPPF5WCINBZK3TJH2LADXGU7P5JLXQCP5B4PY: 21 of 21 entries, hash equal, owed 20.00 by the contract and 20.00 by the record, 20.00 in the account
+ok  CDY5GDXIN4C5HK7Y4JILRGEH3GVGVPR3NODDX4M765NVTHNEL3QZMX67: 30 of 30 entries, hash equal, owed 0.00 by the contract and 0.00 by the record, 0.00 in the account
+9 sites checked against the chain, 0 differ
+ 1267s DESTROY the database and the files, service killed
+ 1267s restore (files, holdback.sqlite, holdback.sqlite-shm, holdback.sqlite-wal were gone): restored 3 users, 349 entries, 1 files, all checked
+ 1274s check after the restore, exit 0: ok  CAVHQ2LAT7ESMAHGPQVNM3ZBUZ7QOW4V4JHGLC7TLNXEQ3MUA5WJHIFH: 11 of 11 entries, hash equal, owed 0.00 by the contract and 0.00 by the record, 0.00 in the account
+ok  CB23KG66UKQYKGV6DJSDR4FZFIQCRWSNEGNKHWNGHKATOXV4K654SJFT: 20 of 20 entries, hash equal, owed 10.00 by the contract and 10.00 by the record, 10.00 in the account
+ok  CBWYLEGHMOCC7JBP4D2B732GAVDVTYCLRVHAWH6QCKNGUOGGSWFUFCYO: 3 of 3 entries, hash equal, owed 0.00 by the contract and 0.00 by the record, 0.00 in the account
+ok  CCXC454K6ONRWE3X2ZCUMCCH775O4FRU4MVP3R42DH2TBYLXJ4FN4FW3: 129 of 129 entries, hash equal, owed 2.00 by the contract and 2.00 by the record, 2.00 in the account
+ok  CD5AI3KZA5XAG6Y55PNUGDIJ7PMOAQ2PG7STXXM7LYZFFVCZILYO5W46: 21 of 21 entries, hash equal, owed 20.00 by the contract and 20.00 by the record, 20.00 in the account
+ok  CD6W4H4CD4TMTBVHU7KV6CPAWJBHWQYCJT62OV3N7KNQOMTBFZNXD74K: 63 of 63 entries, hash equal, owed 60.00 by the contract and 60.00 by the record, 60.00 in the account
+ok  CDHUX2MVP6UVOERQII4LWLGULZQMQYIXEXDPEHXY3FCPCCQUWUULDOTJ: 51 of 51 entries, hash equal, owed 49.00 by the contract and 49.00 by the record, 49.00 in the account
+ok  CDPXHZPS633CTX4T5SRZPPF5WCINBZK3TJH2LADXGU7P5JLXQCP5B4PY: 21 of 21 entries, hash equal, owed 20.00 by the contract and 20.00 by the record, 20.00 in the account
+ok  CDY5GDXIN4C5HK7Y4JILRGEH3GVGVPR3NODDX4M765NVTHNEL3QZMX67: 30 of 30 entries, hash equal, owed 0.00 by the contract and 0.00 by the record, 0.00 in the account
+9 sites checked against the chain, 0 differ
+ 1275s service up, start 3, after 0.5 s
+ 1334s pressed: three companies paid in 4.8 s, tx f031a3afb830413f20768a390259ed906ce4ea28f32424bee10ee4d0b10cc593
+ 1399s pressed: three companies paid in 4.9 s, tx fc43a0631aa9bb376ad576858b5839dc27b4ea592532e187480fcd10ac3b64da
+ 1464s pressed: three companies paid in 4.9 s, tx e2551ec9b04921235f332b697da8c4f2cc8e371f30a17f9a89dcda92d3e313f1
+ 1529s pressed: three companies paid in 5.0 s, tx 5e67fde320f3c00a8b0d5a6a854a9407ad21e44f3eb072b117b0aba6861190c8
+ 1594s pressed: three companies paid in 5.2 s, tx b1b860e208d95732522d290c9cfd303870d898a113f938cce84be887327731fa
+ 1659s pressed: three companies paid in 4.9 s, tx 4bd88dff71de2d20f1931d05be6d3a74900f0763d844108c7cfe9217b9103417
+ 1724s pressed: three companies paid in 5.0 s, tx fe5ba24bf4308a1151612e73f411ee38359173514c1d58b9adf742324339b471
+ 1789s pressed: three companies paid in 4.4 s, tx 79a8075482c148cf1cf2c85ecd768769dec58d392ec0ababe2451975bbc6c881
+ 1804s REBUILD the whole database from the chain alone, into an empty folder
+ 1804s REBUILD the whole database from the chain alone, into an empty folder
+ 1818s rebuild, exit 0: ok  CAVHQ2LAT7ESMAHGPQVNM3ZBUZ7QOW4V4JHGLC7TLNXEQ3MUA5WJHIFH: 11 of 11 entries, hash equal, owed 0.00 by the contract and 0.00 by the record, 0.00 in the account
+ok  CB23KG66UKQYKGV6DJSDR4FZFIQCRWSNEGNKHWNGHKATOXV4K654SJFT: 20 of 20 entries, hash equal, owed 10.00 by the contract and 10.00 by the record, 10.00 in the account
+ok  CBWYLEGHMOCC7JBP4D2B732GAVDVTYCLRVHAWH6QCKNGUOGGSWFUFCYO: 3 of 3 entries, hash equal, owed 0.00 by the contract and 0.00 by the record, 0.00 in the account
+ok  CCXC454K6ONRWE3X2ZCUMCCH775O4FRU4MVP3R42DH2TBYLXJ4FN4FW3: 129 of 129 entries, hash equal, owed 2.00 by the contract and 2.00 by the record, 2.00 in the account
+ok  CD5AI3KZA5XAG6Y55PNUGDIJ7PMOAQ2PG7STXXM7LYZFFVCZILYO5W46: 21 of 21 entries, hash equal, owed 20.00 by the contract and 20.00 by the record, 20.00 in the account
+ok  CD6W4H4CD4TMTBVHU7KV6CPAWJBHWQYCJT62OV3N7KNQOMTBFZNXD74K: 95 of 95 entries, hash equal, owed 100.00 by the contract and 100.00 by the record, 100.00 in the account
+ok  CDHUX2MVP6UVOERQII4LWLGULZQMQYIXEXDPEHXY3FCPCCQUWUULDOTJ: 51 of 51 entries, hash equal, owed 49.00 by the contract and 49.00 by the record, 49.00 in the account
+ok  CDPXHZPS633CTX4T5SRZPPF5WCINBZK3TJH2LADXGU7P5JLXQCP5B4PY: 21 of 21 entries, hash equal, owed 20.00 by the contract and 20.00 by the record, 20.00 in the account
+ok  CDY5GDXIN4C5HK7Y4JILRGEH3GVGVPR3NODDX4M765NVTHNEL3QZMX67: 30 of 30 entries, hash equal, owed 0.00 by the contract and 0.00 by the record, 0.00 in the account
+9 sites checked against the chain, 0 differ
+
+SUMMARY: 30.3 minutes, 3 starts, 19 presses paid, 0 refused
+memory MB: first 12, last 14, most 16
+lag in ledgers: median 0, most 0
+lines in the log that name an error: 25
+Of those lines: 2 are the public RPC answering 'preflight queue full', 23 fall in the three minutes without network.

@@ -1,0 +1,36 @@
+{
+  "about": "Read from Stellar testnet on 23 December 2026. Opened by the first, unfinished build of contracts/site.",
+  "network": "Test SDF Network ; September 2015",
+  "site": "CDK5ZEC5QRDF3CTAA3DHNTHVXWXAYNNVCYXE4TOYDRY2XHREFAD3CE2B",
+  "tx": "a45c1d6d19eaf5b5f954c53045e468f7bcd6902686e0628a8ac0d9f33693b7f0",
+  "terms": {
+    "title": "Test vector site",
+    "client": "GCE44O7XX5HWCBEKAIN6ZD2LYQBS55PROUJMJZ46QVB3GASLOF3HG5HM",
+    "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "deed": "df75f3ea1d63370ba642bde84f53668817f063ac887beb86b8593d78cf5642b9",
+    "adjudicators": [
+      "GDERSX2VPJC5XSIE2YYCUKB3TZ4UWHAI3YXIWWBGX5HHUTP4N37QWE7W",
+      "GAF7HTNKXH55B6R6ZYVWJHZEP7JW5DIKXZ2I6UJ6JAF5XTAEDJ3GL6V5"
+    ],
+    "periods": {
+      "certify": 84,
+      "answer": 84,
+      "decide": 84,
+      "object": 90
+    },
+    "min_own_bps": 2000,
+    "vault": null
+  },
+  "entries": [
+    {
+      "seq": 1,
+      "at": 1798034333,
+      "kind": "opened",
+      "lot": 0,
+      "by": "GCE44O7XX5HWCBEKAIN6ZD2LYQBS55PROUJMJZ46QVB3GASLOF3HG5HM",
+      "amounts": [],
+      "doc": "df75f3ea1d63370ba642bde84f53668817f063ac887beb86b8593d78cf5642b9"
+    }
+  ],
+  "tip": "41130c5643b4fa2b162c0b305f8c188a3b8fe81b6a4450723c82b931e4245688"
+}

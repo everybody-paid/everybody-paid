@@ -1,0 +1,582 @@
+{
+  "network": "testnet",
+  "version": 3,
+  "date": "2026-12-24",
+  "note": "Test money. Refusals were simulated, not sent.",
+  "token": {
+    "code": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+    "contract": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+  },
+  "wasm_sha256": {
+    "site": "370ab25a7325387246eb0b8c41c3e0ac1a2d3816a45c0711ee81e5c1828c2e96",
+    "factory": "eb77229d6d3877b7bbbf37cd99e4f0c945fe06c2fa052fb7dc5f2291f2a01e65"
+  },
+  "factory": "CBF5267TRV5PMFWUFMX4DVIELGQR24TRO4LYSZHREW2JEAUKES6YM566",
+  "site": "CCGZKDHXLDUK4CMW35V3A6RFY3NUPI4OUPZ23XOEOGATD3YS27PMBBOX",
+  "people": {
+    "deployer": "GAXPBAWWLQLXMJJBNOQAKCFUZH733XEGFLG3OORWSATKAVH2CHNPYMPK",
+    "client": "GDFBT65ODERGY7JFOYTIG7AKVX6QAIL35RN5H5AGNAJQFAHY7WU4LVFZ",
+    "engineer": "GDRKF3ADHFQTIHUNZIC3EMX6PZ227XEZVZGP3XDQLNV4DTSPT3YVM3VZ",
+    "judge1": "GAFIGLSBPAOLANS6BXANAPELK6XDHC6D5UBCNSYBOVB7MFPGDBKO7SYW",
+    "judge2": "GDDL67CQK4ZO7SSRFRJA6HXO54MT2MWGJPYOPTXX25F64WJ2LI27QLD5",
+    "builder": "GCJZW5WRSLMS3X5Z55AKMSRRRC3ZCDCU4GLAWRSDANMDP3COWPK77RBJ",
+    "electrician": "GBTH6B5LKIC553W4GO4YFQ6GQ7VAINNF2OWV43CXCYED5L7EJNOT2UAH",
+    "plumber": "GBLI4X7KCD3MP6BOHIGRHXPKI7WCVQ5N5IJV4YREUEFUMFT6PPNMKHIW",
+    "painter": "GBQRPYDCWNW5DN6MWWG7DIJKWFP3I32HFS5SA7SGRM3EFWENCV37CXUY",
+    "trays": "GBJ2VWLHCLAXYBGUSYFOH53WJFMYMEU4JY2NIKT43VA2ORNRLAA6DJRD",
+    "heating": "GBRJIVSLWHXV2XWX5ZGEJ24JUJSPHGYYVATXP656DE3OWWEUHGB6REZZ",
+    "scaffold": "GARM7PVVGWJQCOSYFJ6WD2KWO6QR6A7I3GJDULONZDNEVSULRNBWIT2G",
+    "cables": "GCX33EDOE455HCUWJMBHVIAITAVW7G3T4JANCFKRIRYFVXU2B7GIELPQ",
+    "insulation": "GAAMFHH72DFUS6WY6TFTMNZTFVQWZXXGRHGMQVDSJ2SUIRCXYSLZKZAO"
+  },
+  "lots": [
+    {
+      "lot": 1,
+      "company": "builder",
+      "label": "Main works",
+      "above": null
+    },
+    {
+      "lot": 2,
+      "company": "electrician",
+      "label": "Electrical",
+      "above": 1
+    },
+    {
+      "lot": 3,
+      "company": "plumber",
+      "label": "Plumbing",
+      "above": 1
+    },
+    {
+      "lot": 4,
+      "company": "painter",
+      "label": "Painting",
+      "above": 1
+    },
+    {
+      "lot": 5,
+      "company": "trays",
+      "label": "Cable trays",
+      "above": 2
+    },
+    {
+      "lot": 6,
+      "company": "heating",
+      "label": "Heating",
+      "above": 3
+    },
+    {
+      "lot": 7,
+      "company": "scaffold",
+      "label": "Scaffolding",
+      "above": 4
+    },
+    {
+      "lot": 8,
+      "company": "cables",
+      "label": "Cable pulling",
+      "above": 5
+    },
+    {
+      "lot": 9,
+      "company": "insulation",
+      "label": "Insulation",
+      "above": 6
+    }
+  ],
+  "first_press": {
+    "total": "10000000000",
+    "seconds": 9.5,
+    "quote": [
+      {
+        "cash": "3800000000",
+        "from_above": "0",
+        "gross": "10000000000",
+        "holdback": "500000000",
+        "lot": 1
+      },
+      {
+        "cash": "1710000000",
+        "from_above": "150000000",
+        "gross": "3000000000",
+        "holdback": "150000000",
+        "lot": 2
+      },
+      {
+        "cash": "760000000",
+        "from_above": "60000000",
+        "gross": "1200000000",
+        "holdback": "60000000",
+        "lot": 5
+      },
+      {
+        "cash": "380000000",
+        "from_above": "20000000",
+        "gross": "400000000",
+        "holdback": "20000000",
+        "lot": 8
+      },
+      {
+        "cash": "1235000000",
+        "from_above": "110000000",
+        "gross": "2200000000",
+        "holdback": "110000000",
+        "lot": 3
+      },
+      {
+        "cash": "570000000",
+        "from_above": "45000000",
+        "gross": "900000000",
+        "holdback": "45000000",
+        "lot": 6
+      },
+      {
+        "cash": "285000000",
+        "from_above": "15000000",
+        "gross": "300000000",
+        "holdback": "15000000",
+        "lot": 9
+      },
+      {
+        "cash": "522500000",
+        "from_above": "40000000",
+        "gross": "800000000",
+        "holdback": "40000000",
+        "lot": 4
+      },
+      {
+        "cash": "237500000",
+        "from_above": "12500000",
+        "gross": "250000000",
+        "holdback": "12500000",
+        "lot": 7
+      }
+    ],
+    "received_usdc": {
+      "builder": "380.00",
+      "electrician": "171.00",
+      "plumber": "123.50",
+      "painter": "52.25",
+      "trays": "76.00",
+      "heating": "57.00",
+      "scaffold": "23.75",
+      "cables": "38.00",
+      "insulation": "28.50"
+    },
+    "kept_usdc": "50.00"
+  },
+  "paid_early": "73500000",
+  "waiting_press": {
+    "digest": "aa2e8ac45f0c73f1ad0eb4ee794eeb21c1bfaf4b8a04719f56d4ea90f09798eb",
+    "valid_until": 1805785887,
+    "quote": [
+      {
+        "cash": "950000000",
+        "from_above": "0",
+        "gross": "3125000000",
+        "holdback": "156250000",
+        "lot": 1
+      },
+      {
+        "cash": "332500000",
+        "from_above": "62500000",
+        "gross": "1250000000",
+        "holdback": "62500000",
+        "lot": 2
+      },
+      {
+        "cash": "367500000",
+        "from_above": "45000000",
+        "gross": "900000000",
+        "holdback": "45000000",
+        "lot": 5
+      },
+      {
+        "cash": "487500000",
+        "from_above": "12500000",
+        "gross": "500000000",
+        "holdback": "12500000",
+        "lot": 8
+      },
+      {
+        "cash": "118750000",
+        "from_above": "31250000",
+        "gross": "625000000",
+        "holdback": "31250000",
+        "lot": 3
+      },
+      {
+        "cash": "285000000",
+        "from_above": "25000000",
+        "gross": "500000000",
+        "holdback": "25000000",
+        "lot": 6
+      },
+      {
+        "cash": "190000000",
+        "from_above": "10000000",
+        "gross": "200000000",
+        "holdback": "10000000",
+        "lot": 9
+      },
+      {
+        "cash": "95000000",
+        "from_above": "12500000",
+        "gross": "250000000",
+        "holdback": "12500000",
+        "lot": 4
+      },
+      {
+        "cash": "142500000",
+        "from_above": "7500000",
+        "gross": "150000000",
+        "holdback": "7500000",
+        "lot": 7
+      }
+    ]
+  },
+  "refused": [
+    {
+      "attempt": "the client presses a second time",
+      "contract_error": 70
+    },
+    {
+      "attempt": "a company takes back a payment that was made",
+      "contract_error": 70
+    },
+    {
+      "attempt": "the builder pays a paid invoice again",
+      "contract_error": 40
+    }
+  ],
+  "record": {
+    "entries": 51,
+    "tip": "de7302e49434516d7f7706c6fe9455b2edb3d458d580e640a21f4f39b182d295",
+    "recomputed_by_tip_reference_py": true
+  },
+  "transactions": [
+    {
+      "step": "client trusts USDC",
+      "tx": "1d5592e2b9e4845a85c78c9195ab4de601cdeb4835d55bacf6a7bdc280fd4f43",
+      "fee_xlm": "0.0000100"
+    },
+    {
+      "step": "builder trusts USDC",
+      "tx": "2e3155079cc54c520836fb551f9793576143be7dc213434d2ec96b449cbcb1a8",
+      "fee_xlm": "0.0000100"
+    },
+    {
+      "step": "electrician trusts USDC",
+      "tx": "7279c3e48e370b262eb53408d7ff17f1284bd8850db9fd1f8f351fa3068bc632",
+      "fee_xlm": "0.0000100"
+    },
+    {
+      "step": "plumber trusts USDC",
+      "tx": "db7292915c0dea412597f629bccd314e6ed13a1d7d99d135c141b98918b7e575",
+      "fee_xlm": "0.0000100"
+    },
+    {
+      "step": "painter trusts USDC",
+      "tx": "125e35364605d7755d873662ad058087a8f5abcf1678bf54354e308dd3f94ead",
+      "fee_xlm": "0.0000100"
+    },
+    {
+      "step": "trays trusts USDC",
+      "tx": "8a75bda00ed7638d830791f44ea254093feb5df593c27b92d549e61ee3eb1eb4",
+      "fee_xlm": "0.0000100"
+    },
+    {
+      "step": "heating trusts USDC",
+      "tx": "e94cfc1c5d1574af209b16301f7383c695ca1ded16dccf0c1571e934cf7cf534",
+      "fee_xlm": "0.0000100"
+    },
+    {
+      "step": "scaffold trusts USDC",
+      "tx": "73187139380b7340b68b1bd2b002a5eee7332acac2ec674199755f7bb6b09452",
+      "fee_xlm": "0.0000100"
+    },
+    {
+      "step": "cables trusts USDC",
+      "tx": "5ae1fad51889c0653255091b9d6d7fdfe62087c4a85d1ae5b18af8df1fc32f6b",
+      "fee_xlm": "0.0000100"
+    },
+    {
+      "step": "insulation trusts USDC",
+      "tx": "7a1c337b6758ac4b639961b45853bc9262d7fd968f9721608189407d95377ca0",
+      "fee_xlm": "0.0000100"
+    },
+    {
+      "step": "client buys 1,100 USDC",
+      "tx": "3bede94fae0604236d8ed210ade575e7dc4edcb8f2614f975edaffcc1ce8bc56",
+      "fee_xlm": "0.0000100"
+    },
+    {
+      "step": "upload the site code",
+      "tx": "9140811892ad6ae9fa333422eabfb40242139a548cce18dcde95c2badea14ab9",
+      "fee_xlm": "5.4435078"
+    },
+    {
+      "step": "deploy the factory",
+      "tx": "5a69d593e1c230d84ad9fde495ee7631ebecbede47f80bd81c8dde29ba37ebc3",
+      "fee_xlm": "0.0491928"
+    },
+    {
+      "step": "client opens Riverside School",
+      "tx": "6ac9a28682ff9712ae3d01dbe5f0a7830c111f6dc94e42b2c74a495955fb87a6",
+      "fee_xlm": "87.6630774"
+    },
+    {
+      "step": "client offers lot 1 to builder",
+      "tx": "8d134186a18f158eaed532dd32355b5eb25018a7f724b773abee486d0e23f558",
+      "fee_xlm": "0.2263864"
+    },
+    {
+      "step": "builder accepts",
+      "tx": "184c14c7f15d8a0f8ee056f608e7a86757dfede6b3fb25d30fc055539fef3be8",
+      "fee_xlm": "0.0236635"
+    },
+    {
+      "step": "builder offers lot 2 to electrician",
+      "tx": "b62925344d6e59f3b840c7e15c1a64463d240f0bb7adc038ba55f36e3730668f",
+      "fee_xlm": "0.2270848"
+    },
+    {
+      "step": "electrician accepts",
+      "tx": "1c510992dae403abccef3fb3c579e1aefc36fb3b990416f32f0c0e795fccbd3c",
+      "fee_xlm": "0.0236859"
+    },
+    {
+      "step": "client approves lot 2",
+      "tx": "09da909515bbd18e6f617016c96ae2df02c8e5e0b965961c4356c164e6cf8fc9",
+      "fee_xlm": "0.0006974"
+    },
+    {
+      "step": "builder offers lot 3 to plumber",
+      "tx": "cbda881d7f3badd3827b06078f51447c6bdb1a36de268098adf9583167a07f57",
+      "fee_xlm": "0.2264152"
+    },
+    {
+      "step": "plumber accepts",
+      "tx": "c63d5d071a18786390f93d77a5ac336b6c053768fc98d2435a413cf4c05fe208",
+      "fee_xlm": "0.0236856"
+    },
+    {
+      "step": "client approves lot 3",
+      "tx": "2c849ee036c5bb3a39e2d0e3157f3e989116ae4e08cb5372a9e47fb896343bf1",
+      "fee_xlm": "0.0006972"
+    },
+    {
+      "step": "builder offers lot 4 to painter",
+      "tx": "86853b2cedff061b83cc4f1de90b39f6d4aff02ab76337fa5e1ddaada4263d2c",
+      "fee_xlm": "0.2264152"
+    },
+    {
+      "step": "painter accepts",
+      "tx": "ee4852fc0e21e04bdcae4d740f1c0ab59426f540d055f3fa624f70adb9186617",
+      "fee_xlm": "0.0236856"
+    },
+    {
+      "step": "client approves lot 4",
+      "tx": "5c8311e724a5d5e776c5bd8a444a209578b5f1362f0126f19acd2577261f0019",
+      "fee_xlm": "0.0006972"
+    },
+    {
+      "step": "electrician offers lot 5 to trays",
+      "tx": "0c2a78e3aa3898df9440499a14e8d1c2f05612bf5f8068aaba8c7fcde9dd56f1",
+      "fee_xlm": "0.2271068"
+    },
+    {
+      "step": "trays accepts",
+      "tx": "0c3272aa2df93dc10a8e83f0b37ad469e5e972b3ec2c1efd15e928d9dcb00293",
+      "fee_xlm": "0.0236859"
+    },
+    {
+      "step": "client approves lot 5",
+      "tx": "3b8a6a582928c223688032182b1cadc6efd71b63d355149f958fad232731cdaa",
+      "fee_xlm": "0.0007193"
+    },
+    {
+      "step": "plumber offers lot 6 to heating",
+      "tx": "ea440c44ca30e9bc06a51455f1495b215c7b21bc9498db18e28006f8e610d444",
+      "fee_xlm": "0.2264372"
+    },
+    {
+      "step": "heating accepts",
+      "tx": "d5f1916ac7c3b04a20e8fc3bac7023e8fabc170446751b70dc9cec0f8d141033",
+      "fee_xlm": "0.0236857"
+    },
+    {
+      "step": "client approves lot 6",
+      "tx": "c3d45b02ea870200b3d85fc2a9f82cd01b864408a04eaad0e30c5da9b4d7f4ed",
+      "fee_xlm": "0.0007191"
+    },
+    {
+      "step": "painter offers lot 7 to scaffold",
+      "tx": "f2a64348e4114689d85c67756a9a0bdb3f370d04beaa1e25268f1e46d6390a0a",
+      "fee_xlm": "0.2271068"
+    },
+    {
+      "step": "scaffold accepts",
+      "tx": "28598b496e25a4957e51f7c288fa6688fc9e7816b21d1657f226aa0295ac81ed",
+      "fee_xlm": "0.0236859"
+    },
+    {
+      "step": "client approves lot 7",
+      "tx": "07acb84516d15a690d67763831156983b69fdc4e1408574b054895aea054c3f8",
+      "fee_xlm": "0.0007193"
+    },
+    {
+      "step": "trays offers lot 8 to cables",
+      "tx": "b0198507bee3efeda94eb3d397d6bdb34fc93607fc8095e674124b81e134ebc0",
+      "fee_xlm": "0.2277762"
+    },
+    {
+      "step": "cables accepts",
+      "tx": "62d176c2d7e3aa86980cef8ecd6ae3a21d4758bb53f45cbf021cc01048819138",
+      "fee_xlm": "0.0236860"
+    },
+    {
+      "step": "client approves lot 8",
+      "tx": "221938ca3d8cd886c94dcf4be57267ec5f217104dd1407c1bddd0ee1d62bcebb",
+      "fee_xlm": "0.0007194"
+    },
+    {
+      "step": "heating offers lot 9 to insulation",
+      "tx": "df4a0443f76399f7fcebcb45b1db13477cfcf465946d381bd0b36666a84e29ed",
+      "fee_xlm": "0.2271068"
+    },
+    {
+      "step": "insulation accepts",
+      "tx": "c48c4eca06424b73597428e7a6049fee7f337dbaf2972dc981b6d93aea8cb511",
+      "fee_xlm": "0.0236859"
+    },
+    {
+      "step": "client approves lot 9",
+      "tx": "621d63dceec29f0cf0ac99cb2d60f71fe6d3c17dea38a2ced9bf70279cad5d83",
+      "fee_xlm": "0.0007193"
+    },
+    {
+      "step": "insulation applies, month 1",
+      "tx": "a67a64d9e6d841235ac4bb6dd5fcd3b0d356332819aa931eda28c0cca8573a7f",
+      "fee_xlm": "0.1074052"
+    },
+    {
+      "step": "cables applies, month 1",
+      "tx": "50414be4f6d27ecaf57450d35bdf0edce6e168d69135d45f85ae65291cf0228c",
+      "fee_xlm": "0.1074052"
+    },
+    {
+      "step": "scaffold applies, month 1",
+      "tx": "c7591d869a0117c9d4a6aeaa34e7eea81163a65d58e575d1aa989689d75a989d",
+      "fee_xlm": "0.1074052"
+    },
+    {
+      "step": "heating applies, month 1",
+      "tx": "1a9978af9d7f107aabaf3f52edffad571822fca090ae493fd259c1834968e972",
+      "fee_xlm": "0.1175029"
+    },
+    {
+      "step": "trays applies, month 1",
+      "tx": "4b851dab882d7a1810489bea36f31abaa5fc633f1410cb9586d158693b341ec8",
+      "fee_xlm": "0.1175029"
+    },
+    {
+      "step": "painter applies, month 1",
+      "tx": "a48efee69f79faeab479c9c507a528430576a5ba5a3afb68e933ef2aa83335da",
+      "fee_xlm": "0.1174806"
+    },
+    {
+      "step": "plumber applies, month 1",
+      "tx": "b9f1bf0152f67f1dc1fd67ad8aa2e719efd5292b8e98a570ae4dae868558f2b9",
+      "fee_xlm": "0.1000675"
+    },
+    {
+      "step": "electrician applies, month 1",
+      "tx": "563e300f34ef8e75a7448032f0bca154e3f3a9533471307d65ceaab7d0fd3a3b",
+      "fee_xlm": "0.1001138"
+    },
+    {
+      "step": "builder applies, month 1",
+      "tx": "6d460bc8ed67c8968ed9766a8b615f1cad5fb3a98e81009806ba958dd718fb17",
+      "fee_xlm": "0.1186863"
+    },
+    {
+      "step": "client pays 9 companies with one press",
+      "tx": "44f7c1808f5c35b4924ee2d09bfc5855c5954be09734fed57e4439fce19be043",
+      "fee_xlm": "0.0157805"
+    },
+    {
+      "step": "cables reports completion",
+      "tx": "130fee6ee69b8285ec4ffbc94f383ef64ecf5c6805e60be1f1d5794a5d0d6a16",
+      "fee_xlm": "0.0007057"
+    },
+    {
+      "step": "engineer certifies the cable pulling",
+      "tx": "d1fe4a88c96dc2e9d55263653e56a7794393718c21bc80b1b3210293a413228f",
+      "fee_xlm": "0.0012603"
+    },
+    {
+      "step": "client claims 2 from the painter",
+      "tx": "b0353a374fec1bf28bc7ca6ee7e0466fbc1e1490c0c042b086b6bb6475aaef96",
+      "fee_xlm": "0.0843611"
+    },
+    {
+      "step": "insulation applies, month 2",
+      "tx": "bfdbf1facc387b1ff23828e4fe7e2c3395f32498515011b9e3621ac6d87fd5a7",
+      "fee_xlm": "0.0011547"
+    },
+    {
+      "step": "cables applies, month 2",
+      "tx": "115f6653dd57c0350c7809e912382db87305223d2dd7b2d01127f768fe21ba4b",
+      "fee_xlm": "0.0011547"
+    },
+    {
+      "step": "scaffold applies, month 2",
+      "tx": "ffa8a095019d94b856d394018673fc201b10c11cb7b1acb31c54480236ffd324",
+      "fee_xlm": "0.0011547"
+    },
+    {
+      "step": "heating applies, month 2",
+      "tx": "3b60e9b2153c4b18839525f710d4e6ebb11d3055b12a8add54760ee288ac357e",
+      "fee_xlm": "0.0012526"
+    },
+    {
+      "step": "trays applies, month 2",
+      "tx": "3452470a8cca3a78f1e1f6dbee55bddeae9794de4e92dc41022803d483d72186",
+      "fee_xlm": "0.0012526"
+    },
+    {
+      "step": "painter applies, month 2",
+      "tx": "fb4c6c41d0bf26a34076485516b5efc66b6fd842ceca71d197b24a26e28614a9",
+      "fee_xlm": "0.0013419"
+    },
+    {
+      "step": "plumber applies, month 2",
+      "tx": "10fa85b7706fe24b24f04218ae6e277b887909389a9c313587f0ba5ada60b46b",
+      "fee_xlm": "0.0026105"
+    },
+    {
+      "step": "electrician applies, month 2",
+      "tx": "36259a2f5b498bb5977b7fd8277f32ba9d10e1e9d6ca2496dafa6a59aebef27a",
+      "fee_xlm": "0.0026569"
+    },
+    {
+      "step": "builder applies, month 2",
+      "tx": "8c33173785cb722ef13b94f23e1c89a985182a1d653e7a87968572863626456e",
+      "fee_xlm": "0.0012482"
+    },
+    {
+      "step": "painter pays the scaffolder early",
+      "tx": "fe2c9607ac1ee12301bad4142c31a28aec6a83729b62445c30d855dbcc16a0b7",
+      "fee_xlm": "0.0079478"
+    }
+  ],
+  "largest": {
+    "site": "CBWD7AMRISG6L2C32SK7HDHOFOJBPPJGI5FOGO4LMY6KM2RBUHUDYBFP",
+    "companies": 32,
+    "tx": "23bba35492313982575ee7848678ede03bbb1667c83615c78e3598506950260b",
+    "fee_xlm": "0.0292831",
+    "seconds": 8.9
+  }
+}

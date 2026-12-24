@@ -1,0 +1,22 @@
+CREATE TABLE events (id INTEGER PRIMARY KEY AUTOINCREMENT, key TEXT NOT NULL UNIQUE, kind TEXT NOT NULL,
+  project TEXT, lot INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL, at INTEGER NOT NULL,
+  handled INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX events_open ON events(handled, id);
+CREATE TABLE events_sent (event TEXT NOT NULL, user TEXT NOT NULL, stage TEXT NOT NULL, at INTEGER NOT NULL,
+  PRIMARY KEY (event, user, stage));
+CREATE TABLE outbox (id TEXT PRIMARY KEY, "to" TEXT NOT NULL, event TEXT NOT NULL, subject TEXT NOT NULL,
+  body TEXT NOT NULL, unsubscribe TEXT NOT NULL DEFAULT '', state TEXT NOT NULL, tries INTEGER NOT NULL DEFAULT 0,
+  next INTEGER NOT NULL, error TEXT NOT NULL DEFAULT '', created INTEGER NOT NULL);
+CREATE INDEX outbox_due ON outbox(state, next);
+CREATE TABLE suppressions (email TEXT PRIMARY KEY, why TEXT NOT NULL, at INTEGER NOT NULL);
+CREATE TABLE preferences (user TEXT PRIMARY KEY, reminders INTEGER NOT NULL DEFAULT 1,
+  activity INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE calendar_tokens (user TEXT PRIMARY KEY, token_hash TEXT NOT NULL UNIQUE);
+CREATE TABLE submissions (hash TEXT PRIMARY KEY, user TEXT NOT NULL, company TEXT NOT NULL DEFAULT '',
+  address TEXT NOT NULL DEFAULT '', site TEXT NOT NULL DEFAULT '', fn TEXT NOT NULL, lot INTEGER NOT NULL DEFAULT 0,
+  state TEXT NOT NULL, error TEXT NOT NULL DEFAULT '', fee INTEGER NOT NULL DEFAULT 0, at INTEGER NOT NULL,
+  expires INTEGER NOT NULL);
+CREATE INDEX submissions_site ON submissions(site, state);
+CREATE INDEX submissions_who ON submissions(user, at);
+CREATE TABLE conflicts (site TEXT NOT NULL, seq INTEGER NOT NULL, body TEXT NOT NULL, at INTEGER NOT NULL,
+  PRIMARY KEY (site, seq, body));

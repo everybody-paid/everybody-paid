@@ -1,0 +1,19 @@
+[package]
+name = "holdback-factory"
+description = "Opens sites: one fixed code, a fixed list of tokens, no administrator"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+holdback-rules = { path = "../rules" }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }

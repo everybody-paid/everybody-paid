@@ -1,0 +1,12 @@
+# One host name, from the settings. On a server that has Caddy already, add this block to its file.
+{$SITE_HOST} {
+	encode zstd gzip
+	# Uploads are photos from a building site; the service sets its own limit per file.
+	request_body {
+		max_size 12MB
+	}
+	# Live events are passed on as they come.
+	reverse_proxy {$UPSTREAM:127.0.0.1:8787} {
+		flush_interval -1
+	}
+}
