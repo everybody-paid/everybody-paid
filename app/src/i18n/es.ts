@@ -100,7 +100,7 @@ const es: Dictionary = {
   'proof.contract': 'Contrato en la red',
   'proof.hash': 'Huella del registro',
   'front.line': 'Pagos onchain para la construcción: el cliente paga una vez y todos en la obra cobran en el mismo segundo.',
-  'front.press': 'Pagar a los tres ahora', 'front.sending': 'Pagando en la red de pruebas…', 'front.preparing': 'Preparando el siguiente pago…', 'front.yours': 'Lo ha pagado usted ahora mismo, {s} s', 'front.pay': 'Pagar una vez', 'front.paid': 'Pagado', 'front.together': 'Todos en el mismo segundo', 'front.kept': 'Retenido',
+  'front.press': 'Pagar a los tres ahora', 'front.sending': 'Pagando en la red de pruebas…', 'front.preparing': 'Preparando el siguiente pago…', 'front.yours': 'Confirmado en la red en {s} s', 'front.wallet': 'Saldo', 'front.again': 'Pagar a los tres otra vez', 'front.spent': 'Disponible después de las 00:00 UTC', 'front.pay': 'Pagar una vez', 'front.paid': 'Pagado', 'front.together': 'Todos en una transacción', 'front.kept': 'Retenido',
   'front.start': 'Empezar su obra',
   'front.sample': 'Abrir el ejemplo',
   'front.bank': 'Una cuenta de proyecto en un banco suele tardar de 4 a 6 semanas (Gobierno de Gales). Aquí basta un registro y una huella. No es una cuenta bancaria.',

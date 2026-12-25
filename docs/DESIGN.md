@@ -279,7 +279,8 @@ README and `THIRD_PARTY_NOTICES.md` say the same.
 | Ration `audit_anchor` (Rust, NEAR, November 2026, Apache-2.0) | Stores the tip of a hash chain | The contract now computes the chain itself. **Done and checked on testnet** |
 | An unpublished Rust program of ours (December 2026) | "No administrator can move a unit; anybody may turn the crank" | The same rule, as an idea |
 
-New since 14 December: everything in this repository. First commit: 23 December 2026.
+New since 14 December: everything in this repository, written from 23 December 2026 on. The public history starts on
+24 December; the commits before it are not published.
 
 ## 10. What we build on, and what we have seen working
 

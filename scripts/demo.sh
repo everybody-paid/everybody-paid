@@ -40,7 +40,7 @@ if [ -z "${CI:-}" ]; then
   cat "$log"
   if [ -n "$url" ]; then
     url=$(echo "$url" | sed 's/127\.0\.0\.1/localhost/')
-    echo "Open $url  (the payment on the first screen is ready after about half a minute)"
+    echo "Open $url  (the payment on the first screen is ready after three to four minutes, when its contract is on the test network)"
     { command -v open >/dev/null 2>&1 && open "$url"; } || { command -v xdg-open >/dev/null 2>&1 && xdg-open "$url"; } || true
   fi
   tail -n 0 -f "$log" &

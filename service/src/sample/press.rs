@@ -79,6 +79,16 @@ impl People<'_> {
         Ok(())
     }
 
+    /// What the builder, the electrician and the painter hold, in that order.
+    async fn wallets(&self) -> Result<[String; 3]> {
+        let of = |who: &Key| {
+            let address = who.address.clone();
+            async move { self.sponsor.chain().balance(crate::config::USDC, &address).await.map(|v| v.to_string()) }
+        };
+        let (a, b, c) = tokio::try_join!(of(&self.builder), of(&self.electrician), of(&self.painter))?;
+        Ok([a, b, c])
+    }
+
     /// The one signature of the client. Returns what was paid, read from the chain.
     pub(super) async fn pay(&self, site: &str) -> Result<Value> {
         if !self.waiting(site).await? {
@@ -88,9 +98,13 @@ impl People<'_> {
         let digest = self.application(site, 1).await?["digest"].clone();
         let digest = scval::hash(digest.as_str().context("no digest")?)?;
         let parts = chain.read(site, "quote", vec![scval::u32v(1)]).await?;
+        let before = self.wallets().await?;
         let sent = self.call(site, "pay_application", vec![scval::u32v(1), digest], &self.client).await?;
         let state = chain.read(site, "site", vec![]).await?;
-        Ok(json!({"seq": state["seq"], "tx": sent.hash, "at": now(), "companies": parts}))
+        // The payment has happened: a balance that cannot be read must not turn it into a failure.
+        let after = self.wallets().await.ok();
+        let wallets = after.map(|after| json!({"before": before, "after": after}));
+        Ok(json!({"seq": state["seq"], "tx": sent.hash, "at": now(), "companies": parts, "wallets": wallets}))
     }
 }
 

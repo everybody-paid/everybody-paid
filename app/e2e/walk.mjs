@@ -123,8 +123,8 @@ try {
   await shot(c, '04-setup');
   await c.click('Open the project account');
   await c.click('Sign with passkey');
-  await c.until('Done', 180);
-  await c.click('Close');
+  // The sheet closes itself when the page hears of the open account first.
+  if (!(await c.until('Done|In the account', 180)).includes('In the account')) await c.click('Close');
   await c.until('Who holds what|In the account', 120);
   log('project account open on testnet');
 

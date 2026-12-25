@@ -2,7 +2,7 @@
  *  compared with the contract, so nobody has to believe us. */
 import type { ReactNode } from 'react';
 import { readSnapshot } from '../chain/chain';
-import { addressUrl, txUrl } from '../chain/config';
+import { addressUrl, chainConfig, txUrl } from '../chain/config';
 import { paidChain } from '../chain/pay';
 import { loadRecord, type Record_ } from '../chain/record';
 import type { Snapshot } from '../chain/types';
@@ -14,6 +14,7 @@ import { Icon } from '../ui/Icon';
 import { Gate, Head, Terms } from '../ui/parts';
 import { drops } from './drops';
 import { sentence } from './Record';
+import { sampleNames } from './sampleNames';
 
 const short = (address: string) => `${address.slice(0, 6)}…${address.slice(-6)}`;
 
@@ -22,10 +23,11 @@ function Body({ s, record, seq }: { s: Snapshot; record: Record_; seq: number })
   if (!entry) return <p className="notice bad" role="alert">{t('notFound')}</p>;
   const chain = entry.kind === 'chain_paid' ? paidChain(entry) : undefined;
   const top = s.lots.find((l) => l.id === entry.lot);
+  const names = s.address === chainConfig().sampleSite ? sampleNames(s) : {};
   return (
     <>
       {chain ? (
-        <Cascade phase="landed" total={chain.total} payer={top ? short(top.payer) : ''} drops={drops(s, chain.shares, {}, undefined, entry.lot)}
+        <Cascade phase="landed" total={chain.total} payer={top ? names[top.payer] ?? short(top.payer) : ''} drops={drops(s, chain.shares, names, undefined, entry.lot)}
           foot={<span>{t(chain.shares.length === 1 ? 'pay.oneTransactionOne' : 'pay.oneTransaction', { n: chain.shares.length, when: dateTime(entry.at) })} · {t('testnet')}</span>} />
       ) : (
         <div className="card sum-up">

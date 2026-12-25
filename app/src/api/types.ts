@@ -122,8 +122,8 @@ export interface Application {
 }
 
 /** The payment anybody may press on the front page. */
-export interface SamplePaid { seq: number; tx: string; at: number; milliseconds?: number; companies: { lot: number; gross: string; holdback: string; from_above: string; cash: string }[] }
-export interface SampleState { site: string | null; ready: boolean; last: SamplePaid | null }
+export interface SamplePaid { seq: number; tx: string; at: number; milliseconds?: number; companies: { lot: number; gross: string; holdback: string; from_above: string; cash: string }[]; wallets?: { before: string[]; after: string[] } | null }
+export interface SampleState { site: string | null; ready: boolean; spent?: boolean; last: SamplePaid | null }
 
 /** One event of the follower, for a company of the person signed in. */
 export interface LiveEvent { projectId: string; lot: number; seq: number; kind: string; role: string; amount?: string }

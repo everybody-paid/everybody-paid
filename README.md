@@ -23,6 +23,15 @@ else's money.
 
 ![The client has pressed once: three companies are paid](docs/screens/front-paid-1440.png)
 
+**The same job in the app**, from a walk of four companies that had never met, on testnet:
+
+| The builder signs, the two below inside his figure | The client sees everybody and presses once |
+|---|---|
+| <img src="docs/screens/apply-390.png" width="260" alt="Application for payment with the electrician and the painter included"> | ![Before the press: 400.00 to three companies](docs/screens/to-pay-1440.png) |
+| <img src="docs/screens/painter-paid-390.png" width="260" alt="The painter's phone: You are paid"> | ![After the press: everybody paid](docs/screens/paid-1440.png) |
+
+![The project afterwards: what is kept back stays in the holdback account](docs/screens/project-1440.png)
+
 **Live: https://everybodypaid.ereboslab.com** (press the button on the first screen; nothing to install). On your own
 machine it runs with one command, see [How to run](#how-to-run). Stellar **testnet** only: no real money.
 
@@ -43,8 +52,8 @@ nothing leaves your machine. Without Node, `scripts/demo.sh --story` plays the h
 ## Try it in three steps
 
 1. **Press it.** On the first page a sample client, builder, electrician and painter have their applications waiting
-   (ready about half a minute after the first start): press "Pay all three now". One real transaction, its hash and its
-   public proof appear under the picture. No sign-in.
+   (ready three to four minutes after the first start, when its contract is on the test network): press "Pay all three now". One real transaction: the three
+   test wallets on the picture go up, and the hash and public proof appear under it. No sign-in.
 2. **Make your own site.** "Start your site": a code by mail (locally: the newest file in `data/mail`), your company,
    a passkey (your fingerprint, no wallet, no seed phrase, fees are paid for you), test money with one button. Open a
    project and invite the others by mail.
@@ -79,7 +88,7 @@ all three with one press, then completion, certificate, claim, answer, decision,
 
 | Command | What it shows |
 |---|---|
-| `contracts/scripts/verify-build.sh` | the code on testnet is, byte for byte, the code here (built on Linux arm64 with stellar 25.2.0; another system may give other bytes) |
+| `contracts/scripts/verify-build.sh` | the code on testnet is, byte for byte, the code here (needs `stellar` 25.2.0; tried on macOS and as built on Linux, both arm64) |
 | `python3 scripts/tip_reference.py deployments/testnet-statement.json` | the record recomputed with Python's standard library only |
 | `service/target/quick/holdback verify deployments/testnet-statement.json` | record and every sum checked against the chain |
 | `contracts/scripts/test.sh` | the sums to the last unit, one signature, no double payment, a refused receiver, 32 companies |
@@ -104,8 +113,7 @@ Why and against what: [`docs/DESIGN.md`](docs/DESIGN.md). Contract and routes: [
 
 - Testnet only. **No audit, no lawyer, and nobody in the building trade has used or been asked about it.** It is not a
   bank account or a trust account and claims to fulfil no law.
-- Not online yet. The container image of `deploy/` has not been built (the service and the app were built and run in
-  an arm64 Linux container).
+- The container image of `deploy/` runs the live address on Linux arm64. It has not been built on amd64.
 - Passkeys and phone notifications have not been tried on a real phone or with a real fingerprint sensor.
 - The front page and the walk ran in a headless Chromium with its software authenticator. Early payment, sending an
   application back and leaving a company out were not walked in the app (their rules are tested in the contract).
@@ -131,6 +139,8 @@ Why and against what: [`docs/DESIGN.md`](docs/DESIGN.md). Contract and routes: [
 
 "Holdback" is the name of the safety part and of the code folders; the product is Everybody Paid.
 
-**Written during the event:** everything in this repository, first commit 23 December 2026. No code from before; ideas
+**Written during the event:** everything in this repository, from 23 December 2026 on. This public history is a fresh
+one that starts on 24 December; the commits before it are not published. What anybody can check from 23 December are
+the [trial transactions on testnet](docs/evidence/2026-12-23-probes.md). No code from before; ideas
 and test situations from our own earlier projects and every dependency are listed in
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Apache-2.0.

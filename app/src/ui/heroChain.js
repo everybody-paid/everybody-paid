@@ -12,7 +12,7 @@ const LEAVE = [5.8, LOOP];
 
 export const DEFAULT_LABELS = {
   client: 'Client', pay: 'Pay once', paid: 'Paid', together: 'All in the same second',
-  kept: 'Kept back', picture: 'The client pays once and the builder, the electrician and the painter are all paid together',
+  kept: 'Kept back', done: 'Everybody paid.', wallet: 'Wallet', picture: 'The client pays once and the builder, the electrician and the painter are all paid together',
 };
 export const DEFAULT_PARTIES = [
   { name: 'Builder', weight: 5 },
@@ -51,6 +51,7 @@ const box = (x, y, w, h, r, fill, stroke = 'none', extra = '') =>
 const CENTRES = [110, 300, 490];
 const BEAM = { y: 162, h: 30 };
 const LINE = 372; // where every stream ends
+const LANDED_AT = 4.6; // a payment just made rests here: landed and kept back
 
 /** The pipes: from the client down to the beam, along it, and down to the line. */
 function stream(centre, width, p) {
@@ -70,10 +71,11 @@ function stream(centre, width, p) {
 /**
  * @param {number} t seconds; any value, it wraps around LOOP
  * @param {{labels?: object, parties?: {name: string, weight: number}[],
- *          data?: null | {total: string, amounts: string[], kept: string[]}}} options three parties; data from a real payment
+ *          data?: null | {total: string, amounts: string[], kept: string[], wallets?: (i: number, share: number) => string},
+ *          done?: boolean}} options three parties; data from a real payment; `done` says it has just been paid
  * @returns {string} an SVG, 600 x 640
  */
-export function chainFrame(t, { labels = {}, parties = DEFAULT_PARTIES, data = null } = {}) {
+export function chainFrame(t, { labels = {}, parties = DEFAULT_PARTIES, data = null, done = false } = {}) {
   const said = { ...DEFAULT_LABELS, ...labels };
   const now = ((t % LOOP) + LOOP) % LOOP;
   const gone = 1 - ease(span(now, LEAVE));
@@ -97,26 +99,33 @@ export function chainFrame(t, { labels = {}, parties = DEFAULT_PARTIES, data = n
     + words(data ? data.total : said.pay, 300, 104, data ? 48 : 44, { fill: 'var(--bg)', weight: 820 })
     + '</g>';
 
+  const tall = data?.wallets ? 132 : 106;
+  // The wallets count up as the money arrives.
+  const counted = landed ? ease(span(now, [RUN[1], RUN[1] + 0.9])) : 0;
+
   const cards = parties.map((p, i) => {
     const x = CENTRES[i] - 88;
     const lift = landed ? (1 - pop) * -14 : 0;
     const ink = landed ? 'var(--accent-ink)' : 'var(--ink)';
-    // Without a payment that happened, nothing says paid.
-    const figure = data && landed ? data.amounts[i] : '';
+    // Without a payment that happened, nothing says paid. Before it lands an amount is only faint.
+    const figure = data ? data.amounts[i] : '';
     return `<g transform="translate(0 ${lift})">`
-      + box(x, LINE, 176, 106, 20, landed ? 'var(--accent)' : 'var(--panel)', landed ? 'var(--accent-ink)' : 'var(--line)')
+      + box(x, LINE, 176, tall, 20, landed ? 'var(--accent)' : 'var(--panel)', landed ? 'var(--accent-ink)' : 'var(--line)')
       + words(cut(p.name, 13), CENTRES[i], LINE + 40, 24, { fill: ink })
-      + words(figure || '·', CENTRES[i], LINE + 82, data ? 30 : 34, { fill: ink, weight: 820, opacity: figure ? 1 : 0.35 })
+      + words(figure || '·', CENTRES[i], LINE + 82, data ? 30 : 34, { fill: ink, weight: 820, opacity: figure && landed ? 1 : 0.35 })
+      + (data?.wallets ? words(`${said.wallet} ${data.wallets(i, counted)}`, CENTRES[i], LINE + 116, 18, { fill: ink, weight: 600 }) : '')
       + '</g>';
   }).join('');
 
-  const same = data ? words(said.together, 300, 524, 26, { weight: 820, opacity: ease(span(now, [2.15, 2.5])) * gone }) : '';
+  const same = data
+    ? words(done ? said.done : said.together, 300, done ? 536 : 534, done ? 32 : 26, { weight: done ? 880 : 820, opacity: ease(span(now, [2.15, 2.5])) * gone })
+    : '';
   const vault = box(22, 548, 556, 84, 22, 'var(--panel)', 'var(--line)')
     + parties.map((_, i) => {
       const x = CENTRES[i] - widths[i] / 2;
       const slot = box(x, 560, widths[i], 18, 6, 'var(--line)');
       if (kept <= 0) return slot;
-      const y = LINE + 106 + (560 - LINE - 106) * kept;
+      const y = LINE + tall + (560 - LINE - tall) * kept;
       return slot + box(x, y, widths[i], 18, 6, 'var(--ink)');
     }).join('')
     + words(data && kept === 1 ? `${said.kept}: ${data.kept.join(' + ')}` : said.kept, 300, 614, 22, { fill: 'var(--soft)' });
@@ -125,20 +134,31 @@ export function chainFrame(t, { labels = {}, parties = DEFAULT_PARTIES, data = n
     + `${track}${money}${client}${cards}${same}${vault}</svg>`;
 }
 
-/** Plays the chain inside `node`; returns a function that stops it. Rests on the poster frame when motion is off. */
-export function play(node, options) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    node.innerHTML = chainFrame(POSTER, options);
+/**
+ * Plays the chain inside `node`; returns a function that stops it.
+ * `loop` repeats the last payment. `wait` is a press on its way: the money runs towards the companies and does not
+ * arrive before the network has answered. `once` lands a payment just made and stays.
+ */
+export function play(node, { mode = 'loop', ...options }) {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) {
+    node.innerHTML = chainFrame(mode === 'wait' ? PRESS : mode === 'once' ? LANDED_AT : POSTER, options);
     return () => {};
   }
-  // The first thing seen is the money landed, not an empty chain; the next round starts from the press.
-  const began = performance.now() - 3500;
+  const began = performance.now();
   let frame = 0;
   let last = '';
+  const at = (seconds) => {
+    if (mode === 'wait') return PRESS + (RUN[1] - 0.15 - PRESS) * (1 - Math.exp(-seconds / 2.5));
+    if (mode === 'once') return Math.min(RUN[1] - 0.15 + seconds, LANDED_AT);
+    // The first thing seen is the money landed, not an empty chain; the next round starts from the press.
+    return seconds + 3.5;
+  };
   const step = (now) => {
-    const svg = chainFrame((now - began) / 1000, options);
+    const t = at((now - began) / 1000);
+    const svg = chainFrame(t, options);
     if (svg !== last) node.innerHTML = last = svg;
-    frame = requestAnimationFrame(step);
+    if (mode !== 'once' || t < LANDED_AT) frame = requestAnimationFrame(step);
   };
   frame = requestAnimationFrame(step);
   return () => cancelAnimationFrame(frame);

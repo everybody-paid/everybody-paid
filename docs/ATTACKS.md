@@ -1,6 +1,6 @@
 # Attacks that did not succeed
 
-Security review of 24 December 2026, at commit `cdf3d82`. Testnet, the contract test host and a service on one
+Security review of 24 December 2026, at commit `cdf3d82` of the working history, which is not published. Testnet, the contract test host and a service on one
 machine only. This is not an audit, and this file lists only attacks that failed; it says nothing about attacks
 that are not in it.
 
@@ -48,5 +48,5 @@ The 86 tests of the site passed.
 
 | Attack | How | Result |
 |---|---|---|
-| Secret keys, tokens, key files or a database in any commit | tried, search of all 62 commits by pattern | none found |
+| Secret keys, tokens, key files or a database in any commit | tried, search of all 62 commits of the working history by pattern | none found |
 | Anything of another, closed product | tried, search for its names in all commits | none found |

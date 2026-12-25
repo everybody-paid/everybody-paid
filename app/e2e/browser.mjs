@@ -16,17 +16,17 @@ export async function open({ width = 1440, height = 900, port = 9333 } = {}) {
     target = await fetch(`http://127.0.0.1:${port}/json`).then((r) => r.json()).then((list) => list.find((t) => t.type === 'page'), () => undefined);
   }
   const first = await attach(target.webSocketDebuggerUrl, { width, height });
-  const browser = await fetch(`http://127.0.0.1:${port}/json/version`).then((r) => r.json());
-  const root = await connect(browser.webSocketDebuggerUrl);
+  const others = [];
   return {
     ...first,
-    /** Another person: a browser context of its own. */
+    /** Another person: a browser of their own, so that each has the focus a passkey asks for. */
     person: async () => {
-      const { browserContextId } = await root.send('Target.createBrowserContext');
-      const { targetId } = await root.send('Target.createTarget', { url: 'about:blank', browserContextId });
-      return attach(`ws://127.0.0.1:${port}/devtools/page/${targetId}`, { width, height });
+      const other = await open({ width, height, port: port + 10 + others.length });
+      others.push(other);
+      return other;
     },
     close: async () => {
+      for (const other of others) await other.close();
       chrome.kill();
       await sleep(800);
       rmSync(profile, { recursive: true, force: true });

@@ -136,7 +136,7 @@ export const en = {
   'proof.contract': 'Contract on the network',
   'proof.hash': 'Record hash',
   'front.line': 'Onchain payments for construction: the client pays once, everybody on the job is paid in the same second.',
-  'front.press': 'Pay all three now', 'front.sending': 'Paying on the test network…', 'front.preparing': 'Preparing the next payment…', 'front.yours': 'You paid it just now, {s} s', 'front.pay': 'Pay once', 'front.paid': 'Paid', 'front.together': 'All in the same second', 'front.kept': 'Kept back',
+  'front.press': 'Pay all three now', 'front.sending': 'Paying on the test network…', 'front.preparing': 'Preparing the next payment…', 'front.yours': 'Confirmed on the network in {s} s', 'front.wallet': 'Wallet', 'front.again': 'Pay all three again', 'front.spent': 'Back after 00:00 UTC', 'front.pay': 'Pay once', 'front.paid': 'Paid', 'front.together': 'All in one transaction', 'front.kept': 'Kept back',
   'front.start': 'Start your site',
   'front.sample': 'Open the sample',
   'front.bank': 'A bank\'s project account typically takes 4 to 6 weeks to set up (Welsh Government). Here it takes a sign-up and a fingerprint. It is not a bank account.',

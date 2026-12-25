@@ -4,7 +4,11 @@
 
 mod press;
 
-use std::sync::{Arc, Mutex};
+use std::{
+    collections::HashMap,
+    net::IpAddr,
+    sync::{Arc, Mutex},
+};
 
 use anyhow::{Context, Result};
 use serde_json::{json, Value};
@@ -24,6 +28,8 @@ use crate::{
 pub const AMOUNTS: [i128; 3] = [100, 30, 8];
 /// So that visitors cannot spend the fee account.
 const PRESSES_PER_DAY: u32 = 200;
+/// One caller cannot use up the day for everybody else.
+const PRESSES_PER_CALLER: u32 = 20;
 const SITE: &str = "sample_site";
 const LAST: &str = "sample_last";
 
@@ -41,6 +47,18 @@ pub struct Sample {
     /// One thing at a time: preparing and pressing use the same contract.
     turn: tokio::sync::Mutex<()>,
     used: Notify,
+    /// The day, and the presses of each caller in it. In memory: a restart forgets, the day's limit stays.
+    callers: Mutex<(u64, HashMap<IpAddr, u32>)>,
+}
+
+pub enum Press {
+    Paid(Value),
+    /// The next three applications are not waiting yet.
+    Preparing,
+    /// This caller has had their share of today.
+    Enough,
+    /// The day's presses are used up.
+    Spent,
 }
 
 impl Sample {
@@ -52,13 +70,33 @@ impl Sample {
         *self.ready.lock().unwrap_or_else(|p| p.into_inner())
     }
 
+    fn pressed_today(store: &Store) -> Result<u32> {
+        let counter = format!("sample_presses_{}", now() / 86_400);
+        Ok(store.meta(&counter)?.and_then(|v| v.parse().ok()).unwrap_or(0))
+    }
+
+    /// Counts one press of this caller; `false` when they have had theirs.
+    fn count(&self, caller: IpAddr) -> bool {
+        let mut callers = self.callers.lock().unwrap_or_else(|p| p.into_inner());
+        if callers.0 != now() / 86_400 {
+            *callers = (now() / 86_400, HashMap::new());
+        }
+        let pressed = callers.1.entry(caller).or_default();
+        if *pressed >= PRESSES_PER_CALLER {
+            return false;
+        }
+        *pressed += 1;
+        true
+    }
+
     pub fn site(store: &Store) -> Result<Option<String>> {
         store.meta(SITE)
     }
 
     pub fn view(&self, store: &Store) -> Result<Value> {
         let last = store.meta(LAST)?.and_then(|t| serde_json::from_str::<Value>(&t).ok());
-        Ok(json!({"site": Self::site(store)?, "ready": self.ready(), "last": last}))
+        let spent = Self::pressed_today(store)? >= PRESSES_PER_DAY;
+        Ok(json!({"site": Self::site(store)?, "ready": self.ready(), "spent": spent, "last": last}))
     }
 
     /// Makes sure the site exists and the applications wait; then sleeps until somebody has pressed.
@@ -108,22 +146,27 @@ impl Sample {
         Ok(())
     }
 
-    /// `None` while the next round is being prepared or the day's presses are used up.
-    pub async fn press(&self, sponsor: &Sponsor, store: &Store) -> Result<Option<Value>> {
-        let Ok(_turn) = self.turn.try_lock() else { return Ok(None) };
-        let Some(site) = Self::site(store)? else { return Ok(None) };
-        let counter = format!("sample_presses_{}", now() / 86_400);
-        let used: u32 = store.meta(&counter)?.and_then(|v| v.parse().ok()).unwrap_or(0);
-        if !self.ready() || used >= PRESSES_PER_DAY {
-            return Ok(None);
+    pub async fn press(&self, sponsor: &Sponsor, store: &Store, caller: IpAddr) -> Result<Press> {
+        let used = Self::pressed_today(store)?;
+        if used >= PRESSES_PER_DAY {
+            return Ok(Press::Spent);
         }
+        let Ok(_turn) = self.turn.try_lock() else { return Ok(Press::Preparing) };
+        let Some(site) = Self::site(store)? else { return Ok(Press::Preparing) };
+        if !self.ready() {
+            return Ok(Press::Preparing);
+        }
+        if !self.count(caller) {
+            return Ok(Press::Enough);
+        }
+        let counter = format!("sample_presses_{}", now() / 86_400);
         store.set_meta(&counter, &(used + 1).to_string())?;
         self.set(false);
         let paid = People::of(sponsor).pay(&site).await;
         self.used.notify_one();
         let paid = paid?;
         store.set_meta(LAST, &paid.to_string())?;
-        Ok(Some(paid))
+        Ok(Press::Paid(paid))
     }
 }
 

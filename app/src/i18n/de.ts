@@ -100,7 +100,7 @@ const de: Dictionary = {
   'proof.contract': 'Vertrag im Netz',
   'proof.hash': 'Prüfsumme',
   'front.line': 'Onchain-Zahlungen für den Bau: Der Auftraggeber zahlt einmal, alle auf der Baustelle bekommen ihr Geld in derselben Sekunde.',
-  'front.press': 'Alle drei jetzt bezahlen', 'front.sending': 'Zahlung im Testnetz läuft…', 'front.preparing': 'Die nächste Zahlung wird vorbereitet…', 'front.yours': 'Gerade von Ihnen bezahlt, {s} s', 'front.pay': 'Einmal zahlen', 'front.paid': 'Bezahlt', 'front.together': 'Alle in derselben Sekunde', 'front.kept': 'Einbehalten',
+  'front.press': 'Alle drei jetzt bezahlen', 'front.sending': 'Zahlung im Testnetz läuft…', 'front.preparing': 'Die nächste Zahlung wird vorbereitet…', 'front.yours': 'Im Netzwerk bestätigt in {s} s', 'front.wallet': 'Konto', 'front.again': 'Alle drei noch einmal bezahlen', 'front.spent': 'Wieder ab 00:00 UTC', 'front.pay': 'Einmal zahlen', 'front.paid': 'Bezahlt', 'front.together': 'Alle in einer Transaktion', 'front.kept': 'Einbehalten',
   'front.start': 'Baustelle starten',
   'front.sample': 'Beispiel öffnen',
   'front.bank': 'Ein Projektkonto bei der Bank braucht typisch 4 bis 6 Wochen (Regierung von Wales). Hier: eine Anmeldung und ein Fingerabdruck. Es ist kein Bankkonto.',
